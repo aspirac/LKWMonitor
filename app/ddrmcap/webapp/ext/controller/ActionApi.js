@@ -21,6 +21,7 @@ const axios = require('axios');
                 }
    }
 
+   
  export async function callApi(oURL, oLicencePlate, oDriverName) {
       try {
                     const apiKey = 'DEMO_KEY'; 

@@ -124,7 +124,7 @@ entity SAPDocument : managed {
         //    key MANDT: String(5);
     key DocNumber                 : String(30);
         DocType                   : String(5);
-        //        DocTypeDesc               : String(50);
+        Plant                     : String(4);
         DocumentKindCode          : String(30);
         DocumentKindDescriptionDE : String(30);
         DocumentKindDescription   : String(30);
@@ -273,6 +273,27 @@ entity FreightBooking {
     key DeliveryDocument : String(30);
 }
 
+entity FreightUnit {
+    key DeliveryDocument : String(30);
+}
+
+entity FreightFreightUnitDocumentReference {
+    key DeliveryDocument : String(30);
+}
+entity FreightUnitEvent {
+    key DeliveryDocument : String(30);
+}
+entity FreightUnitItem {
+    key DeliveryDocument : String(30);
+}
+entity FreightUnitItemDocRef {
+    key DeliveryDocument : String(30);
+}
+
+entity FreightUnitStage {
+    key DeliveryDocument : String(30);
+}
+
 entity BusinessPartner {
     key BPID     : String(20);
         Supplier : String(20);
@@ -293,8 +314,8 @@ entity ProcessPlant {
 }
 
 entity LastSAPUpdate {
-    key UpdateTS     : String;
+    key UpdateTS   : String;
         UpdateDate : DateTime;
-        
-      
+
+
 }

@@ -13,7 +13,8 @@ const { SELECT, INSERT } = require('@sap/cds/lib/ql/cds-ql');
 const { log } = require('console');
 const { cloudSdkExceptionLogger } = require('@sap-cloud-sdk/util');
 //import { getOdataUrl } from './handlers/utilities.js';
-var contextReq = '0202'
+var currentProcessID;
+var currentPlantID;
 class DDRMService extends cds.ApplicationService {
   init() {
 
@@ -200,7 +201,7 @@ class DDRMService extends cds.ApplicationService {
     this.on('updateSAPDocuments', 'ProcessSAPDocumentOut', async (req) => {
       debugger;
       var results = [];
-      results = await this._performUpdateSAPDocuments(req, true );
+      results = await this._performUpdateSAPDocuments(req, true);
     })
 
     this.on('callSAPSalesOrderIn', 'ProcessSAPDocumentIn', async req => {
@@ -251,55 +252,146 @@ class DDRMService extends cds.ApplicationService {
     this.on('updateSAPDocuments', 'ProcessSAPDocumentIn', async (req) => {
       debugger;
       var results = [];
-      results = await this._performUpdateSAPDocuments(req, true );
+      results = await this._performUpdateSAPDocuments(req, true);
     })
 
     this.before('READ', 'Process', async (req) => {
       debugger;
-          console.log("=====>>>>BEFORE READ PROCESS>>>");
+      console.log("=====>>>>BEFORE READ PROCESS>>>");
       const { Process } = cds.entities;
       var results = [];
-  //    results = await this._performUpdateSAPDocuments(req);
+      results = await this._performUpdateSAPDocuments(req);
+      // Initialize drafts
+
+    })
+
+    this.before('UPDATE', 'Process.drafts', async (req) => {
+      debugger;
+      console.log("=====>>>>BEFORE UPDATE PROCESS>>>");
+      if ('processPlantID_ID' in req.data) {
+        console.log("=====>>>>AFTER UPDATE REQ IS IN *>>>");
+        const { processPlantID_ID } = req.data;
+        currentPlantID = processPlantID_ID.substring(0, 4);
+        console.log("=====>>>>AFTER UPDATE PLANT *>>>" + currentPlantID);
+      }
+
+      const { Process } = cds.entities;
+      var results = [];
+      //    results = await this._performUpdateSAPDocuments(req);
+      // Initialize drafts
+
+    })
+
+    this.before('PATCH', 'Process', async (req) => {
+      debugger;
+      console.log("=====>>>>BEFORE PATCH PROCESS>>>");
+      //           console.log("=====>>>>AFTER UPDATE *>>>" + req[0].ID);
+      // console.log("=====>>>>AFTER UPDATE >>>" + req[0].processID);
+
+      const { Process } = cds.entities;
+      var results = [];
+      //    results = await this._performUpdateSAPDocuments(req);
       // Initialize drafts
 
     })
 
     this.after('READ', 'Process', async (req) => {
       debugger;
-            console.log("=====>>>>AFTER READ *>>>");
-         
+      console.log("=====>>>>AFTER READ >>>");
       const { Process } = cds.entities;
-      //    const entityName = req.target.name; // e.g., 'MyService.Books'
-      //const entityShortcut = req.entity;   // same as req.target.name
-      //await console.log('Processing entity:' +req);
-       var results = [];
-           results = await this._performUpdateSAPDocuments(req, false);
-      // Initialize drafts
+      var PID = currentProcessID;
+      var Plant;
+      Plant = req[0].processPlantID_ID;
+      if (Plant !== null && Plant !== undefined) {
+        currentPlantID = Plant.substring(0, 4);
+      }
+      console.log("=====>>>>AFTER PLANT >>>" + currentPlantID);
+      var results = [];
+      //  results = await this._performUpdateSAPDocuments(req, false);
+
 
     })
-   
+
+    this.after('READ', 'Process.drafts', async (req) => {
+      debugger;
+      const { Process } = cds.entities;
+      console.log("=====>>>>AFTER READ drafts 1 >>>" );
+      var PID = currentProcessID;
+      var Plant;
+      //   Plant = req.data.processPlantID_ID;
+      if (Plant !== null && Plant !== undefined) {
+        currentPlantID = Plant.substring(0, 4);
+      }
+      console.log("=====>>>>AFTER PLANT DRAFTS >>>" + currentPlantID);
 
 
+
+    })
+
+
+    this.before('READ', 'SAPDocument', async (req) => {
+      console.log("BEFORE FILTER SAP DOC ");
+      //  currentPlantID = '26A0';
+      const condition = { ref: ['Plant'] }, op = '=', val = { val: currentPlantID }
+      const filterExpr = [condition, op, val]
+
+      console.log("AFTER FILTER SAP DOC " + currentPlantID);
+
+      if (currentPlantID == undefined)
+        return;
+      if (!req.query.SELECT.where) {
+        req.query.SELECT.where = filterExpr
+      } else {
+        req.query.SELECT.where = [
+          ...req.query.SELECT.where,
+          'and',
+          ...filterExpr
+        ]
+      }
+    })
 
 
     this.after('READ', 'SAPDocument', async (results, req) => {
       debugger;
+       console.log("READ SAP DOC " + results.length);
+      return;
+     
+      const items = Array.isArray(results) ? results : [results]
+      var i = 0;
+      for (const sapDocument of items) {
+        console.log("READ SAP DOC LOOP " + sapDocument.DocNumber + " " + sapDocument.Plant + currentPlantID + ' ' + i);
+        //      await results.splice(i, 1);
+        i++;
+      }
 
 
 
-      console.log("=====>>>>After READ SAPDocument>>>");
-      const { Process } = cds.entities;
-      /*    
-          for (let i = results.length - 1; i >= 0; i--) {
-            //  if (results[i].isHidden) {
-          await   results.splice(i, 1);
-         await   console.log("i = " + i);
-            //}
+      return;
+
+      if (currentPlantID == null || currentPlantID == undefined) {
+        return;
+      }
+      for (let i = results.length - 1; i >= 0; i--) {
+        if (results[i].DocumentKindCode === 'SALESORDER' ||
+          results[i].DocumentKindCode === 'OUDELIVERY' ||
+          results[i].DocumentKindCode === 'INDELIVERY') {
+          if (results[i].Plant !== currentPlantID) {
+            await results.splice(i, 1)
+            await console.log("RELEVANT i = " + i + " " + results[i].Plant + " " + results[i].DocumentKindCode);
           }
-          
-    */
+
+        }
+      }
+
+
+      console.log("=====>>>>After READ SAPDocument>>>" + currentPlantID + " " + results.length);
+      const { Process } = cds.entities;
+
+
+
+
     })
-   
+
 
 
 
@@ -339,7 +431,7 @@ class DDRMService extends cds.ApplicationService {
 
       const { maxID } = await SELECT.one`max(sapDocumentInID) as maxID`.from(ProcessSAPDocumentIn)
 
-     
+
       req.data.sapDocumentInID = maxID + 1;
 
 
@@ -483,7 +575,7 @@ class DDRMService extends cds.ApplicationService {
       }
     }
 
-      this._performUpsertPlants = async function (req, oData) {
+    this._performUpsertPlants = async function (req, oData) {
       try {
         const { ProcessPlant } = cds.entities;
         const { UPSERT, INSERT } = cds.ql;
@@ -500,7 +592,7 @@ class DDRMService extends cds.ApplicationService {
           newPlant = {
             ID: oData[index].Plant + " - " + oData[index].PlantName,
             PlantName: oData[index].PlantName,
-            PlantName_ID : oData[index].Plant,
+            PlantName_ID: oData[index].Plant,
             SalesOrganization: oData[index].SalesOrganization,
             DistributionChannel: oData[index].DistributionChannel,
             Division: oData[index].Division,
@@ -511,7 +603,7 @@ class DDRMService extends cds.ApplicationService {
         //    await UPSERT.into(SalesOrder).entries(newSalesOrderEntries);
         await UPSERT.into(ProcessPlant).entries(newPlantEntries);
 
-      
+
         return newPlantEntries;
       } catch (error) {
         // Handle errors during API call<
@@ -553,6 +645,7 @@ class DDRMService extends cds.ApplicationService {
           newSAPDocument = {
             DocNumber: item.SalesOrder,
             DocType: item.SalesOrderType,
+            Plant: item.SalesOrganization,
             //     DocTypeDesc: ' ',
             DocumentKindCode: 'SALESORDER',
             DocumentKindDescription: q1[0].description,
@@ -721,6 +814,7 @@ class DDRMService extends cds.ApplicationService {
             DocType: ' ',
             //     DocTypeDesc: ' ',
             DocumentKindCode: 'INDELIVERY',
+            Plant: item.ShippingPoint,
             DocumentKindDescription: q1[0].description,
             DocumentKindDescriptionDE: q1[0].descriptionDE,
             CustomerNumber: item.Supplier,
@@ -779,6 +873,7 @@ class DDRMService extends cds.ApplicationService {
             DocType: 'NA',
             //    DocTypeDesc: ' ',
             DocumentKindCode: 'OUDELIVERY',
+            Plant: item.ShippingPoint,
             DocumentKindDescription: q1[0].description,
             DocumentKindDescriptionDE: q1[0].descriptionDE,
             //      description: ' ',
@@ -891,7 +986,7 @@ class DDRMService extends cds.ApplicationService {
 
         //     var addr = addresses.find((item) => item.BusinessPartner === 2);
 
-      
+
         return results;
       } catch (error) {
         // Handle errors during API call
@@ -904,7 +999,7 @@ class DDRMService extends cds.ApplicationService {
       }
     }
 
-    
+
     this._getSAPPlants = async function (req) {
       try {
 
@@ -915,14 +1010,14 @@ class DDRMService extends cds.ApplicationService {
         const { Plant } = s4hanaPlant.entities;
         debugger;
         var results = [];
-       
+
         results = await s4hanaPlant.run(SELECT.from(Plant).columns('Plant', 'PlantName', 'SalesOrganization', 'DistributionChannel', 'Division'));
-        
+
         return results;
       } catch (error) {
         // Handle errors during API call
 
-       
+
         this._errorMessage(error.message, req, "getSAPPlants");
         return (error.message);
 
@@ -939,10 +1034,10 @@ class DDRMService extends cds.ApplicationService {
         const { A_SalesOrder, A_SalesOrderItem } = s4hanaSales.entities;
         debugger;
         var results = [];
-      
-        results = await s4hanaSales.run(SELECT.from(A_SalesOrder).where({ OverallSDProcessStatus: { '!=': 'C' } }).columns('SalesOrder', 'SalesOrderType', 'SoldToParty', 'OverallSDProcessStatus'));
 
-       
+        results = await s4hanaSales.run(SELECT.from(A_SalesOrder).where({ OverallSDProcessStatus: { '!=': 'C' } }).columns('SalesOrder', 'SalesOrderType', 'SoldToParty', 'OverallSDProcessStatus', 'SalesOrganization'));
+
+
         return results;
       } catch (error) {
         // Handle errors during API call
@@ -966,7 +1061,7 @@ class DDRMService extends cds.ApplicationService {
         const { A_InbDeliveryHeader } = s4hanaInboundDelivery.entities;
         debugger;
         var results = [];
-        results = await s4hanaInboundDelivery.run(SELECT.from(A_InbDeliveryHeader).columns('DeliveryDocument', 'Supplier'));
+        results = await s4hanaInboundDelivery.run(SELECT.from(A_InbDeliveryHeader).columns('DeliveryDocument', 'Supplier', 'ShippingPoint'));
         return results;
       } catch (error) {
         // Handle errors during API call
@@ -991,7 +1086,7 @@ class DDRMService extends cds.ApplicationService {
         const { A_OutbDeliveryHeader } = s4hanaOutboundDelivery.entities;
         debugger;
         var results = [];
-        results = await s4hanaOutboundDelivery.run(SELECT.from(A_OutbDeliveryHeader).columns('DeliveryDocument', 'SoldToParty'));
+        results = await s4hanaOutboundDelivery.run(SELECT.from(A_OutbDeliveryHeader).columns('DeliveryDocument', 'SoldToParty', 'ShippingPoint'));
         return results;
       } catch (error) {
         // Handle errors during API call
@@ -1059,34 +1154,34 @@ class DDRMService extends cds.ApplicationService {
         var messageString;
 
         //    await delete SAPDocument;
-     
+
         res = await this._updateLastSAPUpdate(forceUpdate);
-        if (res == false){
+        if (res == false) {
           return;
         }
-      
-         results = await this._getSAPPlants(req);
-         res = await this._performUpsertPlants(req, results);
-  
-        
+
+        results = await this._getSAPPlants(req);
+        res = await this._performUpsertPlants(req, results);
+
+
         results = await this._getSAPBusinessPartners(req);
         addresses = await this._getSAPBusinessPartnersAddresses(req);
-     
+
         res = await this._performUpsertBusinessPartners(req, results);
         results = await this._getSAPSalesOrder(req);
-   
+
         res = await this._performUpsertSAPSalesOrders(req, results, addresses, SAPDocuments);
-      
+
         results = await this._getSAPInboundDelivery(req);
-       
+
         res = await this._performUpsertSAPInboundDelivery(req, results, addresses, SAPDocuments);
         results = await this._getSAPOutboundDelivery(req);
-      
+
         res = await this._performUpsertSAPOutBoundDelivery(req, results, addresses, SAPDocuments);
         results = await this._getSAPFreightOrder(req);
-       
+
         res = await this._performUpsertSAPFreightOrders(req, results, addresses, SAPDocuments);
-     
+
         res = await this._performUpsertSAPFreightBookings(req, results, addresses, SAPDocuments);
 
 
@@ -1102,45 +1197,45 @@ class DDRMService extends cds.ApplicationService {
       }
     }
 
-    
-      this._updateLastSAPUpdate = async function (forceUpdate) {
-        const { LastSAPUpdate } = cds.entities;
-        const { UPSERT, INSERT, DELETE } = cds.ql;
-        var DateNow = new Date();
-        var TSNow = Date.now();
-        var newSAPUpdate;
-        var lastDate;
-        var newSAPUpdateEntries = [];
-      
-            newSAPUpdate = {
-              UpdateTS: TSNow,
-              UpdateDate : DateNow
-          };
-          newSAPUpdateEntries.push(newSAPUpdate);
-          lastDate = await SELECT.from(LastSAPUpdate);
-          if (lastDate.length > 0){
-             var lastSave = Number(lastDate[0].UpdateTS);
-        
-             // calculate the difference 
-             var diff = (Number(TSNow) - lastSave)/1000; // get seconds
-         
-          }else {
-            await UPSERT.into(LastSAPUpdate).entries(newSAPUpdateEntries);
-            return true;
-          
-          }
 
-          // check the difference 
-          if (diff > 1300 || forceUpdate == true){
-            // delete current record
-              await  DELETE.from(LastSAPUpdate);
-            // Insert New Record
-              await UPSERT.into(LastSAPUpdate).entries(newSAPUpdateEntries);
-              return true;
-            }
-            return false;
-       
-     
+    this._updateLastSAPUpdate = async function (forceUpdate) {
+      const { LastSAPUpdate } = cds.entities;
+      const { UPSERT, INSERT, DELETE } = cds.ql;
+      var DateNow = new Date();
+      var TSNow = Date.now();
+      var newSAPUpdate;
+      var lastDate;
+      var newSAPUpdateEntries = [];
+
+      newSAPUpdate = {
+        UpdateTS: TSNow,
+        UpdateDate: DateNow
+      };
+      newSAPUpdateEntries.push(newSAPUpdate);
+      lastDate = await SELECT.from(LastSAPUpdate);
+      if (lastDate.length > 0) {
+        var lastSave = Number(lastDate[0].UpdateTS);
+
+        // calculate the difference 
+        var diff = (Number(TSNow) - lastSave) / 1000; // get seconds
+
+      } else {
+        await UPSERT.into(LastSAPUpdate).entries(newSAPUpdateEntries);
+        return true;
+
+      }
+
+      // check the difference 
+      if (diff > 1300 || forceUpdate == true) {
+        // delete current record
+        await DELETE.from(LastSAPUpdate);
+        // Insert New Record
+        await UPSERT.into(LastSAPUpdate).entries(newSAPUpdateEntries);
+        return true;
+      }
+      return false;
+
+
 
 
     }
@@ -1148,6 +1243,7 @@ class DDRMService extends cds.ApplicationService {
       //   console.log("=====>>>>BEFORE get URL: ");
       //     let lv_url1 = window.location.href;
       let lv_url = 'https://port4004-workspaces-ws-o8m4j.eu10.applicationstudio.cloud.sap/';
+
       // var partsArray = lv_url.split('ns.ddrmcap');
       return lv_url + 'odata/v4/waage-data/' + oData;
 
@@ -1204,6 +1300,7 @@ class DDRMService extends cds.ApplicationService {
         }
 
         lv_url_scale = this._getOdataUrl("WaageInfo");
+        console.log("CALLING API");
         let result_scale = await this._callAPI(lv_url_scale, lv_LicencePlate, lv_DriverName);
         console.log("=====>>>>WEIGH1 : >>> " + lv_weigh1 + " WEIGH2 : >>> " + lv_weigh2);
         if (lv_weigh1 && lv_weigh2) {
@@ -1576,10 +1673,76 @@ class DDRMService extends cds.ApplicationService {
       req.notify(400, messageString);
 
     }
+
+
+
     this._callAPI = async function (oURL, oLicencePlate, oDriverName) {
       try {
-        const apiURL = oURL + '(LKW_Kennzeichen = \'' + oLicencePlate + '\', Fahrername = \'' + oDriverName + '\' )';
+        const apiKey = 'DEMO_KEY';
+        const startDate = '2025-06-01';
+        const endDate = '2025-06-08';
+        debugger;
+
+
+        // Build NASA API U
+        //    const nasaURL = `https://api.nasa.gov/neo/rest/v1/feed?start_date=${startDate}&end_date=${endDate}&api_key=${apiKey}`;
+        const nasaURL = 'https://integration-dev-1lmrur7w.it-cpi033-rt.cfapps.eu10-005.hana.ondemand.com/http/lkw-monitor/sw';
+        console.log("CALLING " + nasaURL)
+        const response = await axios.get(nasaURL);
+        //   console.log(response);
+        const nearEarthObjects = response.data.near_earth_objects;
+        const results = [];
+
+        // Extract and format NEO data from response
+        for (const date in nearEarthObjects) {
+          for (const neo of nearEarthObjects[date]) {
+            console.log(neo.id + " " + neo.name);
+            results.push({
+              id: neo.id,
+              name: neo.name,
+              is_potentially_hazardous_asteroid: neo.is_potentially_hazardous_asteroid,
+              nasa_jpl_url: neo.nasa_jpl_url,
+              kilometers_per_hour: neo.close_approach_data[0]?.relative_velocity?.kilometers_per_hour || 'N/A'
+            });
+          }
+        }
+
+        return results;
+
+      } catch (error) {
+        // Handle errors during API call
+        console.error(error.message);
+        req.error(500, 'An error occurred while fetching data from the NASA API.');
+      }
+
+    }
+
+    /*
+    this._callAPI = async function (oURL, oLicencePlate, oDriverName) {
+      try {
+//        const apiURL = oURL + '(LKW_Kennzeichen = \'' + oLicencePlate + '\', Fahrername = \'' + oDriverName + '\' )';
         //       console.log("=====>>>>API URL>>>" + apiURL);
+
+  const apiKey = 'DEMO_KEY'; 
+                    const startDate = '2025-06-01';
+                    const endDate = '2025-06-08';
+           debugger;
+                    const apiURL = oURL + '(LKWKennzeichen = \'' + oLicencePlate + '\', Fahrername = \'' + oDriverName + '\' )';
+                   
+               //     const apiResponse = await axios.get(apiURL);
+                  
+                    // Build NASA API U
+                  
+                    const nasaURL = `https://api.nasa.gov/neo/rest/v1/feed?start_date=${startDate}&end_date=${endDate}&api_key=${apiKey}`;
+                       console.log("=====>>>>API URL>>>" + nasaURL);
+                    const response = await axios.get(nasaURL);
+                    
+         console.log("=====>>>>API RESPONSE>>>" + response);
+                    const nearEarthObjects = response.data.near_earth_objects;
+                    const results = [];
+        
+ return;
+
 
         // temp
         const jsonReturn = {
@@ -1601,7 +1764,7 @@ class DDRMService extends cds.ApplicationService {
 
         //    console.log("=====>>>>FSA Menge >>>" + jsonReturn.FSEAlternativeMenge);
         return jsonReturn;
-        const apiResponse = await axios.get(apiURL);
+    //    const apiResponse = await axios.get(apiURL);
         return apiResponse;
 
         WaageScheinNr: Decimal;
@@ -1632,13 +1795,15 @@ class DDRMService extends cds.ApplicationService {
         req.error(500, 'An error occurred while fetching data from the ODATA API.');
       }
     }
-
+*/
     /**
        * Fill in defaults for new Bookings when editing LKW Process.
        */
 
+
+
     this.before('CREATE', 'Process.drafts', async (req) => {
-      
+
       debugger;
       console.log("CREATE PROCESS");
       req.data.processStatusID_ID = '20 - Frei zur Einfahrt';

@@ -790,6 +790,11 @@ annotate service.ProcessSAPDocumentIn with @(
                 Value: to_SapDocument.Address,
 
             },
+              {
+                $Type: 'UI.DataField',
+                Value: to_SapDocument.Plant,
+
+            },
 
         ]
     }
@@ -927,7 +932,11 @@ annotate service.ProcessSAPDocumentOut with @(
 
             },
 
+ {
+                $Type: 'UI.DataField',
+                Value: to_SapDocument.Plant,
 
+            },
         ]
     }
 );
@@ -957,6 +966,7 @@ annotate service.ProcessSAPDocumentIn with {
     to_SapDocument @Common.ValueList: {
         $Type         : 'Common.ValueListType',
         CollectionPath: 'SAPDocument',
+        FetchValues    :1,
         Parameters    : [
             {
                 $Type            : 'Common.ValueListParameterInOut',
@@ -1004,7 +1014,10 @@ annotate service.ProcessSAPDocumentIn with {
                 $Type            : 'Common.ValueListParameterDisplayOnly',
                 ValueListProperty: 'Address',
             },
-     
+     {
+                $Type            : 'Common.ValueListParameterDisplayOnly',
+                ValueListProperty: 'Plant',
+            },
         ],
     }
 };
@@ -1014,6 +1027,7 @@ annotate service.ProcessSAPDocumentOut with {
     to_SapDocument @Common.ValueList: {
         $Type         : 'Common.ValueListType',
         CollectionPath: 'SAPDocument',
+        FetchValues    : 1,
         Parameters    : [
             {
                 $Type            : 'Common.ValueListParameterInOut',
@@ -1059,6 +1073,10 @@ annotate service.ProcessSAPDocumentOut with {
 {
                 $Type            : 'Common.ValueListParameterDisplayOnly',
                 ValueListProperty: 'Address',
+            },
+            {
+                $Type            : 'Common.ValueListParameterDisplayOnly',
+                ValueListProperty: 'Plant',
             },
         ],
     }

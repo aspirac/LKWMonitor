@@ -46,6 +46,7 @@ annotate DDRMService.ProcessStatus with {
 annotate DDRMService.SAPDocument with {
     DocNumber         @title: '{@i18n>docNumber}' ;
     DocType @title: '{@i18n>sapDocumentType}' @readonly;
+    Plant @title: '{@i18n>Plant}'  @readonly;
  //   DocTypeDesc @title: '{@i18n>sapDocumentTypeDescription}' @readonly;
     DocumentKindCode @title: '{@i18n>DocumentKindCode}' @readonly;
     DocumentKindDescription @title: '{@i18n>DocumentKindDescription}' @readonly;

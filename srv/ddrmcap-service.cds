@@ -1,4 +1,3 @@
-
 using {com.jrs.lkwvor as db} from '../db/schema';
 
 
@@ -15,7 +14,7 @@ service DDRMService @(requires: 'authenticated-user') {
     @odata.draft.enabled
     //@odata.draft.bypass
 
-    entity Process               as projection on db.Process
+    entity Process                      as projection on db.Process
         actions {
 
             action setSStatus20();
@@ -57,39 +56,47 @@ service DDRMService @(requires: 'authenticated-user') {
     //   *,
 
 
-    entity ProcessStatus         as projection on db.ProcessStatus;
-    entity ProcessType           as projection on db.ProcessType;
-    entity SAPDocument           as projection on db.SAPDocument;
-    entity ProcessWeighDocument  as projection on db.ProcessWeighDocument;
-    entity ProcessFSADocument    as projection on db.ProcessFSADocument;
-    entity ProcessAttachments    as projection on db.ProcessAttachments;
-    entity SalesOrder            as projection on db.SalesOrder;
-    entity InboundDelivery       as projection on db.InboundDelivery;
-    entity OutboundDelivery      as projection on db.OutboundDelivery;
-    entity FreightOrder          as projection on db.FreightOrder;
-    entity FreightBooking        as projection on db.FreightBooking;
-    entity ProcessPlant       as projection on db.ProcessPlant;
-    entity LastSapUpdate       as projection on db.LastSAPUpdate;
+    entity ProcessStatus                as projection on db.ProcessStatus;
+    entity ProcessType                  as projection on db.ProcessType;
+    entity SAPDocument                  as projection on db.SAPDocument;
+    entity ProcessWeighDocument         as projection on db.ProcessWeighDocument;
+    entity ProcessFSADocument           as projection on db.ProcessFSADocument;
+    entity ProcessAttachments           as projection on db.ProcessAttachments;
+    entity SalesOrder                   as projection on db.SalesOrder;
+    entity InboundDelivery              as projection on db.InboundDelivery;
+    entity OutboundDelivery             as projection on db.OutboundDelivery;
+    entity FreightOrder                 as projection on db.FreightOrder;
+    entity FreightBooking               as projection on db.FreightBooking;
 
-    entity ProcessSAPDocumentOut as projection on db.ProcessSAPDocumentOut
+
+    entity FreightUnit                  as projection on db.FreightUnit;
+    entity FreightUnitDocumentReference as projection on db.FreightFreightUnitDocumentReference;
+    entity FreightUnitEvent             as projection on db.FreightUnitEvent;
+    entity FreightUnitItem              as projection on db.FreightUnitItem;
+    entity FreightUnitItemDocRef        as projection on db.FreightUnitItemDocRef;
+    entity FreightUnitStage             as projection on db.FreightUnitStage;
+    entity ProcessPlant                 as projection on db.ProcessPlant;
+    entity LastSapUpdate                as projection on db.LastSAPUpdate;
+
+    entity ProcessSAPDocumentOut        as projection on db.ProcessSAPDocumentOut
         actions {
-           action updateSAPDocuments() returns Result;
-   
-     //       action callSAPSalesOrderOut(SalesOrder: Decimal)       returns db.SalesOrderType;
-     //       action callSAPInboundDeliveryOut()  returns InboundDelivery;
-     //       action callSAPOutboundDeliveryOut() returns OutboundDelivery;
-     //       action callSAPFreightOrderOut()     returns FreightOrder;
-     //       action callSAPFreightBookingOut()   returns FreightBooking;
+            action updateSAPDocuments() returns Result;
+
+        //       action callSAPSalesOrderOut(SalesOrder: Decimal)       returns db.SalesOrderType;
+        //       action callSAPInboundDeliveryOut()  returns InboundDelivery;
+        //       action callSAPOutboundDeliveryOut() returns OutboundDelivery;
+        //       action callSAPFreightOrderOut()     returns FreightOrder;
+        //       action callSAPFreightBookingOut()   returns FreightBooking;
         };
 
-    entity ProcessSAPDocumentIn  as projection on db.ProcessSAPDocumentIn
+    entity ProcessSAPDocumentIn         as projection on db.ProcessSAPDocumentIn
         actions {
-          action updateSAPDocuments()        returns Result;
-   //         action callSAPSalesOrderIn()       returns SalesOrder;
-   //         action callSAPInboundDeliveryIn()  returns InboundDelivery;
-   //         action callSAPOutboundDeliveryIn() returns OutboundDelivery;
-   //         action callSAPFreightOrderIn()     returns FreightOrder;
-   //         action callSAPFreightBookingIn()   returns FreightBooking;
+            action updateSAPDocuments() returns Result;
+        //         action callSAPSalesOrderIn()       returns SalesOrder;
+        //         action callSAPInboundDeliveryIn()  returns InboundDelivery;
+        //         action callSAPOutboundDeliveryIn() returns OutboundDelivery;
+        //         action callSAPFreightOrderIn()     returns FreightOrder;
+        //         action callSAPFreightBookingIn()   returns FreightBooking;
         };
 
 
@@ -128,7 +135,7 @@ annotate db.Process with {
             LocalDataProperty: processTypeID_ID,
             ValueListProperty: 'ID',
         }
-      
+
         ],
     }
 
@@ -144,11 +151,9 @@ annotate db.Process with {
             LocalDataProperty: processPlantID_ID,
             ValueListProperty: 'ID',
         }
-      
+
         ],
     }
 
 };
 */
-
-   

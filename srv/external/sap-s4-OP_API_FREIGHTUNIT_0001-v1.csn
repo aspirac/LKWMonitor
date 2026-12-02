@@ -1,0 +1,2516 @@
+{
+ "meta": {
+  "creator": "cds-dk 10.2.1"
+ },
+ "$version": "2.0",
+ "definitions": {
+  "sap_s4_OP_API_FREIGHTUNIT_0001_v1": {
+   "kind": "service",
+   "@cds.external": true,
+   "@CodeList.CurrencyCodes.Url": "../../../../default/iwbep/common/0001/$metadata",
+   "@CodeList.CurrencyCodes.CollectionPath": "Currencies",
+   "@CodeList.UnitsOfMeasure.Url": "../../../../default/iwbep/common/0001/$metadata",
+   "@CodeList.UnitsOfMeasure.CollectionPath": "UnitsOfMeasure",
+   "@Common.ApplyMultiUnitBehaviorForSortingAndFiltering": true,
+   "@Capabilities.FilterFunctions": [
+    "eq",
+    "ne",
+    "gt",
+    "ge",
+    "lt",
+    "le",
+    "and",
+    "or",
+    "contains",
+    "startswith",
+    "endswith",
+    "any",
+    "all"
+   ],
+   "@Capabilities.SupportedFormats": [
+    "application/json",
+    "application/pdf"
+   ],
+   "@PDF.Features.DocumentDescriptionReference": "../../../../default/iwbep/common/0001/$metadata",
+   "@PDF.Features.DocumentDescriptionCollection": "MyDocumentDescriptions",
+   "@PDF.Features.ArchiveFormat": true,
+   "@PDF.Features.Border": true,
+   "@PDF.Features.CoverPage": true,
+   "@PDF.Features.FitToPage": true,
+   "@PDF.Features.FontName": true,
+   "@PDF.Features.FontSize": true,
+   "@PDF.Features.HeaderFooter": true,
+   "@PDF.Features.IANATimezoneFormat": true,
+   "@PDF.Features.Margin": true,
+   "@PDF.Features.Padding": true,
+   "@PDF.Features.ResultSizeDefault": 20000,
+   "@PDF.Features.ResultSizeMaximum": 20000,
+   "@PDF.Features.Signature": true,
+   "@PDF.Features.TextDirectionLayout": true,
+   "@PDF.Features.Treeview": true,
+   "@PDF.Features.UploadToFileShare": true,
+   "@Capabilities.KeyAsSegmentSupported": true,
+   "@Capabilities.AsynchronousRequestsSupported": true
+  },
+  "sap_s4_OP_API_FREIGHTUNIT_0001_v1.FreightUnit": {
+   "kind": "entity",
+   "@cds.external": true,
+   "@cds.persistence.skip": true,
+   "elements": {
+    "TransportationOrderUUID": {
+     "key": true,
+     "type": "cds.UUID",
+     "notNull": true,
+     "@Common.Text": {
+      "=": "FreightUnitDescription"
+     },
+     "@Core.Computed": true,
+     "@Common.Label": "Transportation Order UUID"
+    },
+    "FreightUnit": {
+     "type": "cds.String",
+     "length": 20,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Freight Unit"
+    },
+    "TransportationOrderCategory": {
+     "type": "cds.String",
+     "length": 2,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "TransportationOrderCategory",
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Transportation Order Category"
+    },
+    "FreightUnitType": {
+     "type": "cds.String",
+     "length": 4,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "TransportationOrderType",
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Freight Unit Type"
+    },
+    "TransportationOrderCrtnType": {
+     "type": "cds.String",
+     "length": 2,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "TranspOrderCreationType",
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Creation Type"
+    },
+    "FreightUnitDescription": {
+     "type": "cds.String",
+     "length": 40,
+     "notNull": true,
+     "@Common.Label": "Freight Unit Description"
+    },
+    "TranspOrdPartnerReference": {
+     "type": "cds.String",
+     "length": 35,
+     "notNull": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Partner Reference Number",
+     "@Common.QuickInfo": "Transportation Order Partner Reference Number"
+    },
+    "TranspOrdResponsiblePerson": {
+     "type": "cds.String",
+     "length": 12,
+     "notNull": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Responsible Person",
+     "@Common.QuickInfo": "Transportation Order Responsible Person"
+    },
+    "TranspOrdDngrsGdsAreCntnd": {
+     "type": "cds.Boolean",
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.Label": "Dangerous Goods Are Contained",
+     "@Common.QuickInfo": "Transportation Order Dangerous Goods Are Contained"
+    },
+    "TranspOrdPlanningIsBlocked": {
+     "type": "cds.Boolean",
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.Label": "Planning Block",
+     "@Common.QuickInfo": "Transportation Order Planning Block"
+    },
+    "TranspOrdExecutionIsBlocked": {
+     "type": "cds.Boolean",
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.Label": "Execution Block",
+     "@Common.QuickInfo": "Transportation Order Execution Block"
+    },
+    "TranspOrdFrtSetlDocIsBlocked": {
+     "type": "cds.Boolean",
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.Label": "Blocked for Freight Settlement",
+     "@Common.QuickInfo": "Freight Document Is Blocked for Freight Settlement"
+    },
+    "TranspOrdCarrierUUID": {
+     "type": "cds.UUID",
+     "@Common.Label": "Carrier UUID"
+    },
+    "TranspOrdCarrier": {
+     "type": "cds.String",
+     "length": 10,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "BusinessPartner",
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Carrier"
+    },
+    "TranspOrdCarrierAddressID": {
+     "type": "cds.String",
+     "length": 40,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.Label": "Carrier Address ID"
+    },
+    "TranspOrdSCACCode": {
+     "type": "cds.String",
+     "length": 4,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "StandardCarrierAlphaCode",
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Carrier SCAC Code",
+     "@Common.QuickInfo": "Transportation Order Standard Carrier Alpha Code"
+    },
+    "TranspOrdCarrierOriginOfEntry": {
+     "type": "cds.String",
+     "length": 2,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "TranspCarrierOriginOfEntry",
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Carrier Origin of Entry",
+     "@Common.QuickInfo": "Transportation Order Carrier Origin of Entry"
+    },
+    "TranspOrdShipperUUID": {
+     "type": "cds.UUID",
+     "@Common.Label": "Shipper UUID",
+     "@Common.QuickInfo": "Shipper Universally Unique Identifier"
+    },
+    "TranspOrdShipper": {
+     "type": "cds.String",
+     "length": 10,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "BusinessPartner",
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Shipper"
+    },
+    "TranspOrdShipperAddressID": {
+     "type": "cds.String",
+     "length": 40,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.Label": "Shipper Address ID"
+    },
+    "TranspOrdConsigneeUUID": {
+     "type": "cds.UUID",
+     "@Common.Label": "Ship-to Party UUID"
+    },
+    "TranspOrdConsignee": {
+     "type": "cds.String",
+     "length": 10,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "BusinessPartner",
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Ship-to Party"
+    },
+    "TranspOrdConsigneeAddressID": {
+     "type": "cds.String",
+     "length": 40,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.Label": "Ship-to Party Address ID"
+    },
+    "TranspOrdShippingType": {
+     "type": "cds.String",
+     "length": 3,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "TranspOrderShippingType",
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Shipping Type",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=%2FSCMTMS%2FSHIPPING_TYPE"
+    },
+    "TranspOrdMovementType": {
+     "type": "cds.String",
+     "length": 3,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "TransportationMovementType",
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Movement Type",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=%2FSCMTMS%2FMOVEMENT_TYPE"
+    },
+    "TranspOrdTrafficDirection": {
+     "type": "cds.String",
+     "length": 3,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "TranspOrderTrafficDirection",
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Traffic Direction",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=%2FSCMTMS%2FTRAFFIC_DIRECTION"
+    },
+    "PlngAndExecOrgExternalID": {
+     "type": "cds.String",
+     "length": 20,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "TranspPlngAndExecutionOrg",
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Execution Org",
+     "@Common.Heading": "Execution Organization",
+     "@Common.QuickInfo": "Transportation Execution Organization",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=%2FSCMTMS%2FEXEC_ORG_EXT_ID"
+    },
+    "PlngAndExecGroupExternalID": {
+     "type": "cds.String",
+     "length": 20,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "TranspPlngAndExecutionGroup",
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Execution Group",
+     "@Common.QuickInfo": "Transportation Execution Group"
+    },
+    "PurchasingOrgExternalID": {
+     "type": "cds.String",
+     "length": 20,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "TransportationPurchasingOrg",
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Purchasing Org.",
+     "@Common.Heading": "Purchasing Organization",
+     "@Common.QuickInfo": "Transportation Purchasing Organization"
+    },
+    "PurchasingGroupExternalID": {
+     "type": "cds.String",
+     "length": 20,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "TransportationPurchasingGroup",
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Purchasing Group",
+     "@Common.QuickInfo": "Transportation Purchasing Group"
+    },
+    "PurchasingCompanyOrgExternalID": {
+     "type": "cds.String",
+     "length": 20,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "TransportationCompanyOrg",
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Purchasing Company Organization",
+     "@Common.QuickInfo": "Transportation Order Purchasing Company Organization"
+    },
+    "TranspOrdLifeCycleStatus": {
+     "type": "cds.String",
+     "length": 2,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "TranspOrderLifecycleStatus",
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Life Cycle Status",
+     "@Common.QuickInfo": "Transportation Order Life Cycle Status"
+    },
+    "TranspOrdPlanningStatus": {
+     "type": "cds.String",
+     "length": 2,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "TranspOrdPlanningStatus",
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Planning Status",
+     "@Common.QuickInfo": "Transportation Order Planning Status"
+    },
+    "TransportationOrderExecSts": {
+     "type": "cds.String",
+     "length": 2,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "TranspOrderExecutionStatus",
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Execution Status",
+     "@Common.QuickInfo": "Transportation Order Execution Status"
+    },
+    "TranspOrderDngrsGdsSts": {
+     "type": "cds.String",
+     "length": 1,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "TranspOrdDangerousGoodsStatus",
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Dangerous Goods Status",
+     "@Common.QuickInfo": "Transportation Order Dangerous Goods Status"
+    },
+    "TranspOrdSubcontrgConfStatus": {
+     "type": "cds.String",
+     "length": 2,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "TranspOrderSubcontrgConfStatus",
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Subcontracting Confirmation Status",
+     "@Common.QuickInfo": "Transportation Order Subcontracting Confirmation Status"
+    },
+    "TranspOrderSubcontrgSts": {
+     "type": "cds.String",
+     "length": 2,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "TranspOrdSubcontractingStatus",
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Subcontracting Status",
+     "@Common.QuickInfo": "Transportation Order Subcontracting Status"
+    },
+    "TranspOrdWhseProcessingStatus": {
+     "type": "cds.String",
+     "length": 1,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "TranspOrdWhseProcessingStatus",
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Warehouse Processing Status",
+     "@Common.QuickInfo": "Transportation Order Warehouse Processing Status"
+    },
+    "TransportationRequestCategory": {
+     "type": "cds.String",
+     "length": 2,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "TransportationRequestCategory",
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Transportation Request Category",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=%2FSCMTMS%2FVDM_TRQ_CATEGORY"
+    },
+    "TranspOrdGoodsMovementStatus": {
+     "type": "cds.String",
+     "length": 1,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "TranspOrdGoodsMovementStatus",
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Goods Movement Status",
+     "@Common.QuickInfo": "Transportation Order Goods Movement Status"
+    },
+    "TranspOrdTransportationMode": {
+     "type": "cds.String",
+     "length": 2,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "TransportationMode",
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Transportation Mode"
+    },
+    "TransportationModeCategory": {
+     "type": "cds.String",
+     "length": 1,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "TransportationModeCategory",
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Transportation Mode Category"
+    },
+    "TranspOrdGrossWeight": {
+     "type": "cds.Decimal",
+     "precision": 31,
+     "scale": 14,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Measures.Unit": {
+      "=": "TranspOrdGrossWeightUnit"
+     },
+     "@Common.Label": "Gross Weight",
+     "@Common.QuickInfo": "Transportation Order Gross Weight"
+    },
+    "TranspOrdGrossWeightUnit": {
+     "type": "cds.String",
+     "length": 3,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "UnitOfMeasure",
+     "@Common.IsUnit": true,
+     "@Core.Computed": true,
+     "@Common.Label": "Gross Weight Unit of Measure"
+    },
+    "TranspOrdNetWeight": {
+     "type": "cds.Decimal",
+     "precision": 31,
+     "scale": 14,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Measures.Unit": {
+      "=": "TranspOrdNetWeightUnit"
+     },
+     "@Common.Label": "Net Weight",
+     "@Common.QuickInfo": "Transportation Order Net Weight"
+    },
+    "TranspOrdNetWeightUnit": {
+     "type": "cds.String",
+     "length": 3,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "UnitOfMeasure",
+     "@Common.IsUnit": true,
+     "@Core.Computed": true,
+     "@Common.Label": "Net Weight Unit of Measure"
+    },
+    "TranspOrdGrossVolume": {
+     "type": "cds.Decimal",
+     "precision": 31,
+     "scale": 14,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Measures.Unit": {
+      "=": "TranspOrdGrossVolumeUnit"
+     },
+     "@Common.Label": "Gross Volume",
+     "@Common.QuickInfo": "Transportation Order Gross Volume"
+    },
+    "TranspOrdGrossVolumeUnit": {
+     "type": "cds.String",
+     "length": 3,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "UnitOfMeasure",
+     "@Common.IsUnit": true,
+     "@Core.Computed": true,
+     "@Common.Label": "Gross Volume Unit of Measure"
+    },
+    "TranspOrdQuantity": {
+     "type": "cds.Decimal",
+     "precision": 31,
+     "scale": 14,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Measures.Unit": {
+      "=": "TranspOrdQuantityUnit"
+     },
+     "@Common.Label": "Quantity",
+     "@Common.QuickInfo": "Transportation Order Quantity"
+    },
+    "TranspOrdQuantityUnit": {
+     "type": "cds.String",
+     "length": 3,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "UnitOfMeasure",
+     "@Common.IsUnit": true,
+     "@Core.Computed": true,
+     "@Common.Label": "Quantity Unit of Measure"
+    },
+    "TranspOrdAlternativeQty": {
+     "type": "cds.Decimal",
+     "precision": 31,
+     "scale": 14,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Measures.Unit": {
+      "=": "TranspOrdAlternativeQtyUnit"
+     },
+     "@Common.Label": "Alternative Quantity",
+     "@Common.QuickInfo": "Transportation Order Alternative Quantity"
+    },
+    "TranspOrdAlternativeQtyUnit": {
+     "type": "cds.String",
+     "length": 3,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "UnitOfMeasure",
+     "@Common.IsUnit": true,
+     "@Core.Computed": true,
+     "@Common.Label": "Alternative Quantity Unit of Measure"
+    },
+    "TranspOrdNrmdLdCnsnQuantity": {
+     "type": "cds.Decimal",
+     "precision": 31,
+     "scale": 14,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Measures.Unit": {
+      "=": "TranspOrdNrmdLdCnsnQuantityUnt"
+     },
+     "@Common.Label": "Normalized Load Consumption Quantity"
+    },
+    "TranspOrdNrmdLdCnsnQuantityUnt": {
+     "type": "cds.String",
+     "length": 3,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "UnitOfMeasure",
+     "@Common.IsUnit": true,
+     "@Core.Computed": true,
+     "@Common.Label": "Normalized Load Consumption Quantity UoM"
+    },
+    "TranspOrdAddlNrmdLdCnsnQty": {
+     "type": "cds.Decimal",
+     "precision": 31,
+     "scale": 14,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Measures.Unit": {
+      "=": "TranspOrdAddlNrmdLdCnsnQtyUnit"
+     },
+     "@Common.Label": "Add. Normalized Load Consumption Qty.",
+     "@Common.QuickInfo": "Additional Normalized Load Consumption Quantity"
+    },
+    "TranspOrdAddlNrmdLdCnsnQtyUnit": {
+     "type": "cds.String",
+     "length": 3,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "UnitOfMeasure",
+     "@Common.IsUnit": true,
+     "@Core.Computed": true,
+     "@Common.Label": "Additional Normalized Qty. UoM",
+     "@Common.QuickInfo": "Additional Normalized Load Consumption Qty. UoM"
+    },
+    "TranspOrdDngrsGdsExmpPts": {
+     "type": "cds.Decimal",
+     "precision": 31,
+     "scale": 14,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Measures.Unit": {
+      "=": "TranspOrdDngrsGdsExmpPtsUnit"
+     },
+     "@Common.Label": "Dangerous Goods Exemption Points",
+     "@Common.QuickInfo": "Transportation Order Dangerous Goods Exemption Points"
+    },
+    "TranspOrdDngrsGdsExmpPtsUnit": {
+     "type": "cds.String",
+     "length": 3,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "UnitOfMeasure",
+     "@Common.IsUnit": true,
+     "@Core.Computed": true,
+     "@Common.Label": "Dangerous Goods Exemption Points UoM",
+     "@Common.QuickInfo": "Transportation Order Dangerous Goods Exemption Points UoM"
+    },
+    "TranspOrdDistance": {
+     "type": "cds.Decimal",
+     "precision": 28,
+     "scale": 3,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Measures.Unit": {
+      "=": "TranspOrdDistanceUnit"
+     },
+     "@Common.Label": "Total Distance",
+     "@Common.QuickInfo": "Transportation Order Total Distance"
+    },
+    "TranspOrdDistanceUnit": {
+     "type": "cds.String",
+     "length": 3,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "UnitOfMeasure",
+     "@Common.IsUnit": true,
+     "@Core.Computed": true,
+     "@Common.Label": "Distance Unit",
+     "@Common.QuickInfo": "Transportation Order Distance Unit"
+    },
+    "TranspOrdNetDuration": {
+     "type": "cds.Decimal",
+     "precision": 11,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.Label": "Transportation Order Net Duration"
+    },
+    "TranspOrdCreatedByUser": {
+     "type": "cds.String",
+     "length": 12,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Created By",
+     "@Common.QuickInfo": "Transportation Order Created By"
+    },
+    "TranspOrdCreationDateTime": {
+     "type": "cds.DateTime",
+     "@odata.Precision": 0,
+     "@odata.Type": "Edm.DateTimeOffset",
+     "@Core.Computed": true,
+     "@Common.Label": "Creation Date Time",
+     "@Common.QuickInfo": "Transportation Order Creation Date Time"
+    },
+    "TranspOrdChangedByUser": {
+     "type": "cds.String",
+     "length": 12,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Changed By",
+     "@Common.QuickInfo": "Transportation Order Changed By"
+    },
+    "TranspOrdChangedDateTime": {
+     "type": "cds.DateTime",
+     "@odata.Precision": 0,
+     "@odata.Type": "Edm.DateTimeOffset",
+     "@Core.Computed": true,
+     "@Common.Label": "Changed Date Time",
+     "@Common.QuickInfo": "Changed On"
+    },
+    "TranspOrdLfcycStsChgDteTime": {
+     "type": "cds.DateTime",
+     "@odata.Precision": 0,
+     "@odata.Type": "Edm.DateTimeOffset",
+     "@Core.Computed": true,
+     "@Common.Label": "Lifecycle Status Change Date Time",
+     "@Common.QuickInfo": "Transportation Order Life Cycle Status Change Date Time"
+    },
+    "TranspOrdNodeHasError": {
+     "type": "cds.Boolean",
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.Label": "Has Error on Root Node Instance",
+     "@Common.QuickInfo": "Transportation Order Has Error on Node Instance"
+    },
+    "_FreightUnitDocumentReference": {
+     "type": "cds.Composition",
+     "target": "sap_s4_OP_API_FREIGHTUNIT_0001_v1.FreightUnitDocumentReference",
+     "cardinality": {
+      "max": "*"
+     },
+     "on": [
+      {
+       "ref": [
+        "_FreightUnitDocumentReference",
+        "_FreightUnit"
+       ]
+      },
+      "=",
+      {
+       "ref": [
+        "$self"
+       ]
+      }
+     ],
+     "@Common.Composition": true
+    },
+    "_FreightUnitEvent": {
+     "type": "cds.Composition",
+     "target": "sap_s4_OP_API_FREIGHTUNIT_0001_v1.FreightUnitEvent",
+     "cardinality": {
+      "max": "*"
+     },
+     "on": [
+      {
+       "ref": [
+        "_FreightUnitEvent",
+        "_FreightUnit"
+       ]
+      },
+      "=",
+      {
+       "ref": [
+        "$self"
+       ]
+      }
+     ],
+     "@Common.Composition": true
+    },
+    "_FreightUnitItem": {
+     "type": "cds.Composition",
+     "target": "sap_s4_OP_API_FREIGHTUNIT_0001_v1.FreightUnitItem",
+     "cardinality": {
+      "max": "*"
+     },
+     "on": [
+      {
+       "ref": [
+        "_FreightUnitItem",
+        "_FreightUnit"
+       ]
+      },
+      "=",
+      {
+       "ref": [
+        "$self"
+       ]
+      }
+     ],
+     "@Common.Composition": true
+    },
+    "_FreightUnitStage": {
+     "type": "cds.Association",
+     "target": "sap_s4_OP_API_FREIGHTUNIT_0001_v1.FreightUnitStage",
+     "cardinality": {
+      "max": "*"
+     },
+     "keys": []
+    },
+    "_FreightUnitStop": {
+     "type": "cds.Composition",
+     "target": "sap_s4_OP_API_FREIGHTUNIT_0001_v1.FreightUnitStop",
+     "cardinality": {
+      "max": "*"
+     },
+     "on": [
+      {
+       "ref": [
+        "_FreightUnitStop",
+        "_FreightUnit"
+       ]
+      },
+      "=",
+      {
+       "ref": [
+        "$self"
+       ]
+      }
+     ],
+     "@Common.Composition": true
+    }
+   },
+   "@Common.CreatedBy": {
+    "=": "TranspOrdCreatedByUser"
+   },
+   "@Common.ChangedBy": {
+    "=": "TranspOrdChangedByUser"
+   },
+   "@Common.Label": "Freight Unit",
+   "@Capabilities.SearchRestrictions.Searchable": false,
+   "@Capabilities.InsertRestrictions.Insertable": false,
+   "@Capabilities.DeleteRestrictions.Deletable": false,
+   "@Capabilities.UpdateRestrictions.Updatable": false,
+   "@Capabilities.UpdateRestrictions.NonUpdatableNavigationProperties": [
+    "_FreightUnitDocumentReference",
+    "_FreightUnitEvent",
+    "_FreightUnitItem",
+    "_FreightUnitStage",
+    "_FreightUnitStop"
+   ],
+   "@Capabilities.UpdateRestrictions.QueryOptions.SelectSupported": true,
+   "@Capabilities.FilterRestrictions.FilterExpressionRestrictions": [
+    {
+     "Property": {
+      "=": "TranspOrdGrossWeight"
+     },
+     "AllowedExpressions": "MultiValue"
+    },
+    {
+     "Property": {
+      "=": "TranspOrdNetWeight"
+     },
+     "AllowedExpressions": "MultiValue"
+    },
+    {
+     "Property": {
+      "=": "TranspOrdGrossVolume"
+     },
+     "AllowedExpressions": "MultiValue"
+    },
+    {
+     "Property": {
+      "=": "TranspOrdQuantity"
+     },
+     "AllowedExpressions": "MultiValue"
+    },
+    {
+     "Property": {
+      "=": "TranspOrdAlternativeQty"
+     },
+     "AllowedExpressions": "MultiValue"
+    },
+    {
+     "Property": {
+      "=": "TranspOrdNrmdLdCnsnQuantity"
+     },
+     "AllowedExpressions": "MultiValue"
+    },
+    {
+     "Property": {
+      "=": "TranspOrdAddlNrmdLdCnsnQty"
+     },
+     "AllowedExpressions": "MultiValue"
+    },
+    {
+     "Property": {
+      "=": "TranspOrdDngrsGdsExmpPts"
+     },
+     "AllowedExpressions": "MultiValue"
+    },
+    {
+     "Property": {
+      "=": "TranspOrdDistance"
+     },
+     "AllowedExpressions": "MultiValue"
+    }
+   ]
+  },
+  "sap_s4_OP_API_FREIGHTUNIT_0001_v1.FreightUnitDocumentReference": {
+   "kind": "entity",
+   "@cds.external": true,
+   "@cds.persistence.skip": true,
+   "elements": {
+    "TransportationOrderDocRefUUID": {
+     "key": true,
+     "type": "cds.UUID",
+     "notNull": true,
+     "@Common.Text": {
+      "=": "TranspOrdDocReferenceID"
+     },
+     "@Core.Computed": true,
+     "@Common.Label": "Transp. Order Document Reference UUID"
+    },
+    "TransportationOrderUUID": {
+     "type": "cds.UUID",
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "FreightUnit",
+     "@Core.Computed": true,
+     "@Common.Label": "Transportation Order UUID"
+    },
+    "TranspOrdDocReferenceID": {
+     "type": "cds.String",
+     "length": 35,
+     "notNull": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Business Transaction Document"
+    },
+    "TranspOrdDocReferenceType": {
+     "type": "cds.String",
+     "length": 5,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "TranspBizTransacDocTypeCode",
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Document Type for Business Transaction"
+    },
+    "TranspOrdDocReferenceItmID": {
+     "type": "cds.String",
+     "length": 10,
+     "notNull": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Document Item for Business Transaction"
+    },
+    "TranspOrdDocReferenceItemType": {
+     "type": "cds.String",
+     "length": 3,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "TranspBizTransacDocItmTypeCode",
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Business Transaction Document Item Type",
+     "@Common.QuickInfo": "Business Transaction Document Item Type Code"
+    },
+    "TranspOrdDocumentReferenceDate": {
+     "type": "cds.Date",
+     "@Common.Label": "Business Transaction Document Date"
+    },
+    "TranspOrdDocRefIssuerName": {
+     "type": "cds.String",
+     "length": 40,
+     "notNull": true,
+     "@Common.Label": "Issuing Party of Bus. Trans. Document",
+     "@Common.QuickInfo": "Issuing Party of Business Transaction Document"
+    },
+    "_FreightUnit": {
+     "type": "cds.Association",
+     "target": "sap_s4_OP_API_FREIGHTUNIT_0001_v1.FreightUnit",
+     "cardinality": {
+      "max": 1
+     },
+     "on": [
+      {
+       "ref": [
+        "_FreightUnit",
+        "TransportationOrderUUID"
+       ]
+      },
+      "=",
+      {
+       "ref": [
+        "TransportationOrderUUID"
+       ]
+      }
+     ]
+    }
+   },
+   "@Common.Label": "Freight Unit Document Reference",
+   "@Capabilities.SearchRestrictions.Searchable": false,
+   "@Capabilities.InsertRestrictions.Insertable": false,
+   "@Capabilities.DeleteRestrictions.Deletable": false,
+   "@Capabilities.UpdateRestrictions.Updatable": false,
+   "@Capabilities.UpdateRestrictions.NonUpdatableNavigationProperties": [
+    "_FreightUnit"
+   ],
+   "@Capabilities.UpdateRestrictions.QueryOptions.SelectSupported": true
+  },
+  "sap_s4_OP_API_FREIGHTUNIT_0001_v1.FreightUnitEvent": {
+   "kind": "entity",
+   "@cds.external": true,
+   "@cds.persistence.skip": true,
+   "elements": {
+    "TransportationOrderEventUUID": {
+     "key": true,
+     "type": "cds.UUID",
+     "notNull": true,
+     "@Common.Text": {
+      "=": "TranspOrdEventCode"
+     },
+     "@Core.Computed": true,
+     "@Common.Label": "Event UUID",
+     "@Common.QuickInfo": "Transportation Order Event UUID"
+    },
+    "TransportationOrderUUID": {
+     "type": "cds.UUID",
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "FreightUnit",
+     "@Core.Computed": true,
+     "@Common.Label": "Transportation Order UUID"
+    },
+    "TransportationOrderStopUUID": {
+     "type": "cds.UUID",
+     "@Common.SAPObjectNodeTypeReference": "FreightUnitStop",
+     "@Core.Computed": true,
+     "@Common.Label": "Stop UUID",
+     "@Common.QuickInfo": "Transportation Order Stop UUID"
+    },
+    "TransportationOrderItemUUID": {
+     "type": "cds.UUID",
+     "@Common.SAPObjectNodeTypeReference": "FreightUnitItem",
+     "@Core.Computed": true,
+     "@Common.Label": "Item UUID",
+     "@Common.QuickInfo": "Transportation Order Item UUID"
+    },
+    "TranspOrdEventLocationID": {
+     "type": "cds.String",
+     "length": 20,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.Label": "Event Location ID",
+     "@Common.QuickInfo": "Transportation Order Event Location ID"
+    },
+    "TranspOrdEventLocationUUID": {
+     "type": "cds.UUID",
+     "@Common.SAPObjectNodeTypeReference": "Location",
+     "@Core.Computed": true,
+     "@Common.Label": "Event Location UUID",
+     "@Common.QuickInfo": "Transportation Order Event Location UUID (CHAR 22)"
+    },
+    "TranspOrdEventCode": {
+     "type": "cds.String",
+     "length": 20,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "TransportationOrderEventCode",
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Event Code",
+     "@Common.QuickInfo": "Transportation Order Event Code",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=%2FSCMTMS%2FVDM_EVENT_CODE"
+    },
+    "TranspOrdEventReasonCode": {
+     "type": "cds.String",
+     "length": 20,
+     "notNull": true,
+     "@Common.Text": {
+      "=": "TranspOrdEventReasonDesc"
+     },
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Event Reason Code",
+     "@Common.QuickInfo": "Transportation Order Event Reason Code"
+    },
+    "TranspOrdEventReasonDesc": {
+     "type": "cds.String",
+     "length": 100,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.Label": "Event Reason Description",
+     "@Common.QuickInfo": "Transportation Order Event Reason Description"
+    },
+    "TranspOrdEvtInformationSource": {
+     "type": "cds.String",
+     "length": 1,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "TranspOrdExecInformationSource",
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Event Information Source",
+     "@Common.QuickInfo": "Transportation Order Source of Event Information"
+    },
+    "TranspOrdEvtActualDateTime": {
+     "type": "cds.DateTime",
+     "@odata.Precision": 0,
+     "@odata.Type": "Edm.DateTimeOffset",
+     "@Core.Computed": true,
+     "@Common.Label": "Event Actual Date Time",
+     "@Common.QuickInfo": "Transportation Order Event Actual Date Time"
+    },
+    "TranspOrdEvtActualDateTimeZone": {
+     "type": "cds.String",
+     "length": 6,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Event Actual Time Zone",
+     "@Common.QuickInfo": "Transp Order Event Actual Time Zone"
+    },
+    "TranspOrdEvtExpdEndDateTime": {
+     "type": "cds.DateTime",
+     "@odata.Precision": 0,
+     "@odata.Type": "Edm.DateTimeOffset",
+     "@Core.Computed": true,
+     "@Common.Label": "Event Expected End Date Time",
+     "@Common.QuickInfo": "Transportation Order Event Expected End Date Time"
+    },
+    "TranspOrdEvtEstimatedDateTime": {
+     "type": "cds.DateTime",
+     "@odata.Precision": 0,
+     "@odata.Type": "Edm.DateTimeOffset",
+     "@Core.Computed": true,
+     "@Common.Label": "Event Estimated Date Time",
+     "@Common.QuickInfo": "Transportation Order Event Estimated Date Time"
+    },
+    "TranspOrdEvtPersnRespRecording": {
+     "type": "cds.String",
+     "length": 50,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Event Person Who Performs the Task",
+     "@Common.QuickInfo": "Transp. Order Event Person Who Performs the Task"
+    },
+    "TranspOrdEventRecordingMethod": {
+     "type": "cds.String",
+     "length": 2,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "TransportationRecordingMethod",
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Event Method Used to Perform the Task",
+     "@Common.QuickInfo": "Transp. Order Event Method Used to Perform the Task"
+    },
+    "TranspOrdEventCreatedByUser": {
+     "type": "cds.String",
+     "length": 12,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Created By"
+    },
+    "TranspOrdEventCreationDateTime": {
+     "type": "cds.DateTime",
+     "@odata.Precision": 0,
+     "@odata.Type": "Edm.DateTimeOffset",
+     "@Core.Computed": true,
+     "@Common.Label": "Creation Date Time"
+    },
+    "TranspOrdEvtLastChangedByUser": {
+     "type": "cds.String",
+     "length": 12,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Changed By"
+    },
+    "TranspOrdEventChangedDateTime": {
+     "type": "cds.DateTime",
+     "@odata.Precision": 0,
+     "@odata.Type": "Edm.DateTimeOffset",
+     "@Core.Computed": true,
+     "@Common.Label": "Changed Date Time",
+     "@Common.QuickInfo": "Changed On"
+    },
+    "_FreightUnit": {
+     "type": "cds.Association",
+     "target": "sap_s4_OP_API_FREIGHTUNIT_0001_v1.FreightUnit",
+     "cardinality": {
+      "max": 1
+     },
+     "on": [
+      {
+       "ref": [
+        "_FreightUnit",
+        "TransportationOrderUUID"
+       ]
+      },
+      "=",
+      {
+       "ref": [
+        "TransportationOrderUUID"
+       ]
+      }
+     ]
+    },
+    "_FreightUnitItem": {
+     "type": "cds.Association",
+     "target": "sap_s4_OP_API_FREIGHTUNIT_0001_v1.FreightUnitItem",
+     "cardinality": {
+      "max": 1
+     },
+     "keys": []
+    },
+    "_FreightUnitStop": {
+     "type": "cds.Association",
+     "target": "sap_s4_OP_API_FREIGHTUNIT_0001_v1.FreightUnitStop",
+     "cardinality": {
+      "max": 1
+     },
+     "keys": []
+    }
+   },
+   "@Common.CreatedBy": {
+    "=": "TranspOrdEventCreatedByUser"
+   },
+   "@Common.ChangedBy": {
+    "=": "TranspOrdEvtLastChangedByUser"
+   },
+   "@Common.Label": "Freight Unit Event",
+   "@Capabilities.SearchRestrictions.Searchable": false,
+   "@Capabilities.InsertRestrictions.Insertable": false,
+   "@Capabilities.DeleteRestrictions.Deletable": false,
+   "@Capabilities.UpdateRestrictions.Updatable": false,
+   "@Capabilities.UpdateRestrictions.NonUpdatableNavigationProperties": [
+    "_FreightUnit",
+    "_FreightUnitItem",
+    "_FreightUnitStop"
+   ],
+   "@Capabilities.UpdateRestrictions.QueryOptions.SelectSupported": true
+  },
+  "sap_s4_OP_API_FREIGHTUNIT_0001_v1.FreightUnitItem": {
+   "kind": "entity",
+   "@cds.external": true,
+   "@cds.persistence.skip": true,
+   "elements": {
+    "TransportationOrderItemUUID": {
+     "key": true,
+     "type": "cds.UUID",
+     "notNull": true,
+     "@Common.Text": {
+      "=": "TranspOrdItemDesc"
+     },
+     "@Core.Computed": true,
+     "@Common.Label": "Item UUID",
+     "@Common.QuickInfo": "Transportation Order Item UUID"
+    },
+    "TransportationOrderUUID": {
+     "type": "cds.UUID",
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "FreightUnit",
+     "@Core.Computed": true,
+     "@Common.Label": "Transportation Order UUID"
+    },
+    "TranspOrdItem": {
+     "type": "cds.String",
+     "length": 10,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Item"
+    },
+    "TranspOrdItemType": {
+     "type": "cds.String",
+     "length": 4,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "TransportationOrderItemType",
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Item Type",
+     "@Common.Heading": "Item Type of Transportation Order",
+     "@Common.QuickInfo": "Transportation Order Item Type"
+    },
+    "TranspOrderMultipleItem": {
+     "type": "cds.String",
+     "length": 1,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "TranspOrderMultipleItem",
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Multiple Item",
+     "@Common.QuickInfo": "Transportation Order Item Multiple Item"
+    },
+    "TranspOrdItemParentItemUUID": {
+     "type": "cds.UUID",
+     "@Common.SAPObjectNodeTypeReference": "FreightUnitItem",
+     "@Common.Label": "Parent Item UUID",
+     "@Common.QuickInfo": "Transportation Order Parent Item UUID"
+    },
+    "TranspOrdItemSourceStopUUID": {
+     "type": "cds.UUID",
+     "@Common.SAPObjectNodeTypeReference": "FreightUnitStop",
+     "@Common.Label": "Item Source Stop UUID",
+     "@Common.QuickInfo": "Transportation Order Item Source Stop UUID"
+    },
+    "TranspOrdItemDestStopUUID": {
+     "type": "cds.UUID",
+     "@Common.SAPObjectNodeTypeReference": "FreightUnitStop",
+     "@Common.Label": "Item Destination Stop UUID",
+     "@Common.QuickInfo": "Transportation Order Item Destination Stop UUID"
+    },
+    "TranspOrdItemDesc": {
+     "type": "cds.String",
+     "length": 40,
+     "notNull": true,
+     "@Common.Label": "Item Description"
+    },
+    "TranspOrdItemCategory": {
+     "type": "cds.String",
+     "length": 3,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "TranspOrderItemCategory",
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Item Category"
+    },
+    "TranspOrdItemIsMainCargoItem": {
+     "type": "cds.Boolean",
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.Label": "Item Is Main Cargo Item",
+     "@Common.QuickInfo": "Transportation Order Item Is Main Cargo Item"
+    },
+    "PredecessorTransportationOrder": {
+     "type": "cds.UUID",
+     "@Common.SAPObjectNodeTypeReference": "TransportationOrder",
+     "@Core.Computed": true,
+     "@Common.Label": "Item Predecessor Document Root UUID",
+     "@Common.QuickInfo": "Transportation Order Item Predecessor Document Root UUID"
+    },
+    "TranspOrdItemShipper": {
+     "type": "cds.String",
+     "length": 10,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "BusinessPartner",
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Item Shipper",
+     "@Common.QuickInfo": "Transportation Order Item Shipper"
+    },
+    "TranspOrdItemShipperAddressID": {
+     "type": "cds.String",
+     "length": 40,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.Label": "Item Shipper Address ID",
+     "@Common.QuickInfo": "Transportation Order Item Shipper Address ID"
+    },
+    "TranspOrdItemConsignee": {
+     "type": "cds.String",
+     "length": 10,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "BusinessPartner",
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Item Ship-to Party",
+     "@Common.QuickInfo": "Transportation Order Item Ship-to Party"
+    },
+    "TranspOrdItemConsigneeAddrID": {
+     "type": "cds.String",
+     "length": 40,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.Label": "Item Ship-to Party Address ID",
+     "@Common.QuickInfo": "Transportation Order Item Ship-to Party Address ID"
+    },
+    "TranspOrdItemGrossWeight": {
+     "type": "cds.Decimal",
+     "precision": 31,
+     "scale": 14,
+     "notNull": true,
+     "@Measures.Unit": {
+      "=": "TranspOrdItemGrossWeightUnit"
+     },
+     "@Common.Label": "Item Gross Weight",
+     "@Common.QuickInfo": "Transportation Order Item Gross Weight"
+    },
+    "TranspOrdItemGrossWeightUnit": {
+     "type": "cds.String",
+     "length": 3,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "UnitOfMeasure",
+     "@Common.IsUnit": true,
+     "@Common.Label": "Item Gross Weight Unit",
+     "@Common.QuickInfo": "Transportation Order Item Gross Weight Unit"
+    },
+    "TranspOrdItemGrossVolume": {
+     "type": "cds.Decimal",
+     "precision": 31,
+     "scale": 14,
+     "notNull": true,
+     "@Measures.Unit": {
+      "=": "TranspOrdItemGrossVolumeUnit"
+     },
+     "@Common.Label": "Item Gross Volume",
+     "@Common.QuickInfo": "Transp Order Item Gross Volume"
+    },
+    "TranspOrdItemGrossVolumeUnit": {
+     "type": "cds.String",
+     "length": 3,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "UnitOfMeasure",
+     "@Common.IsUnit": true,
+     "@Common.Label": "Item Gross Volume Unit",
+     "@Common.QuickInfo": "Transportation Order Item Gross Volume Unit"
+    },
+    "TranspOrdItemNetWeight": {
+     "type": "cds.Decimal",
+     "precision": 31,
+     "scale": 14,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Measures.Unit": {
+      "=": "TranspOrdItemNetWeightUnit"
+     },
+     "@Common.Label": "Item Net Weight",
+     "@Common.QuickInfo": "Transportation Order Item Net Weight"
+    },
+    "TranspOrdItemNetWeightUnit": {
+     "type": "cds.String",
+     "length": 3,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "UnitOfMeasure",
+     "@Common.IsUnit": true,
+     "@Core.Computed": true,
+     "@Common.Label": "Item Net Weight Unit",
+     "@Common.QuickInfo": "Transportation Order Item Net Weight Unit"
+    },
+    "TranspOrdItemQuantity": {
+     "type": "cds.Decimal",
+     "precision": 31,
+     "scale": 14,
+     "notNull": true,
+     "@Measures.Unit": {
+      "=": "TranspOrdItemQuantityUnit"
+     },
+     "@Common.Label": "Item Quantity",
+     "@Common.QuickInfo": "Transportation Order Item Quantity"
+    },
+    "TranspOrdItemQuantityUnit": {
+     "type": "cds.String",
+     "length": 3,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "UnitOfMeasure",
+     "@Common.IsUnit": true,
+     "@Common.Label": "Item Quantity Unit",
+     "@Common.QuickInfo": "Transportation Order Item Quantity Unit"
+    },
+    "TranspOrdItemAltvQty": {
+     "type": "cds.Decimal",
+     "precision": 31,
+     "scale": 14,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Measures.Unit": {
+      "=": "TranspOrdItemAltvQtyUnit"
+     },
+     "@Common.Label": "Item Alternative Quantity",
+     "@Common.QuickInfo": "Transportation Order Item Alternative Quantity"
+    },
+    "TranspOrdItemAltvQtyUnit": {
+     "type": "cds.String",
+     "length": 3,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "UnitOfMeasure",
+     "@Common.IsUnit": true,
+     "@Core.Computed": true,
+     "@Common.Label": "Item Alternative Quantity Unit",
+     "@Common.QuickInfo": "Transportation Order Item Alternative Quantity Unit"
+    },
+    "TranspOrdItemBaseQty": {
+     "type": "cds.Decimal",
+     "precision": 31,
+     "scale": 14,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Measures.Unit": {
+      "=": "TranspOrdItemBaseQtyUnit"
+     },
+     "@Common.Label": "Item Base Quantity",
+     "@Common.QuickInfo": "Transportation Order Item Base Quantity"
+    },
+    "TranspOrdItemBaseQtyUnit": {
+     "type": "cds.String",
+     "length": 3,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "UnitOfMeasure",
+     "@Common.IsUnit": true,
+     "@Core.Computed": true,
+     "@Common.Label": "Item Base Quantity Unit",
+     "@Common.QuickInfo": "Transp. Order Item Base Quantity UoM"
+    },
+    "TranspOrdItemTareWeight": {
+     "type": "cds.Decimal",
+     "precision": 31,
+     "scale": 14,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Measures.Unit": {
+      "=": "TranspOrdItemTareWeightUnit"
+     },
+     "@Common.Label": "Item Tare Weight",
+     "@Common.QuickInfo": "Transportation Order Item Tare Weight"
+    },
+    "TranspOrdItemTareWeightUnit": {
+     "type": "cds.String",
+     "length": 3,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "UnitOfMeasure",
+     "@Common.IsUnit": true,
+     "@Core.Computed": true,
+     "@Common.Label": "Item Tare Weight Unit",
+     "@Common.QuickInfo": "Transportation Order Item Tare Weight Unit"
+    },
+    "TranspOrdItemLength": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "scale": 3,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Measures.Unit": {
+      "=": "TranspOrdItemLengthUnit"
+     },
+     "@Common.Label": "Item Length",
+     "@Common.QuickInfo": "Transportation Order Item Length"
+    },
+    "TranspOrdItemWidth": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "scale": 3,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Measures.Unit": {
+      "=": "TranspOrdItemLengthUnit"
+     },
+     "@Common.Label": "Item Width",
+     "@Common.QuickInfo": "Transportation Order Item Width"
+    },
+    "TranspOrdItemHeight": {
+     "type": "cds.Decimal",
+     "precision": 13,
+     "scale": 3,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Measures.Unit": {
+      "=": "TranspOrdItemLengthUnit"
+     },
+     "@Common.Label": "Item Height",
+     "@Common.QuickInfo": "Transportation Order Item Height"
+    },
+    "TranspOrdItemLengthUnit": {
+     "type": "cds.String",
+     "length": 3,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "UnitOfMeasure",
+     "@Common.IsUnit": true,
+     "@Core.Computed": true,
+     "@Common.Label": "Item Length Unit",
+     "@Common.QuickInfo": "Transportation Order Item Length Unit"
+    },
+    "TranspOrdItemGoodsValueAmount": {
+     "type": "cds.Decimal",
+     "precision": 31,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Measures.ISOCurrency": {
+      "=": "TranspOrdItemGoodsValueCrcy"
+     },
+     "@Common.Label": "Item Goods Value Amount",
+     "@Common.QuickInfo": "Transportation Order Item Goods Value Amount"
+    },
+    "TranspOrdItemGoodsValueCrcy": {
+     "type": "cds.String",
+     "length": 3,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "Currency",
+     "@Common.IsCurrency": true,
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Item Goods Value Currency",
+     "@Common.QuickInfo": "Transportation Order Item Goods Value Currency"
+    },
+    "TranspOrdItmCnsmpnLoadQuantity": {
+     "type": "cds.Decimal",
+     "precision": 31,
+     "scale": 14,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Measures.Unit": {
+      "=": "TranspOrdItmCnsmpnLoadQtyUnit"
+     },
+     "@Common.Label": "Item Load Consumption Quantity",
+     "@Common.QuickInfo": "Transp. Order Item Load Consumption Quantity"
+    },
+    "TranspOrdItmCnsmpnLoadQtyUnit": {
+     "type": "cds.String",
+     "length": 3,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "UnitOfMeasure",
+     "@Common.IsUnit": true,
+     "@Core.Computed": true,
+     "@Common.Label": "Item Load Consumption Quantity UoM",
+     "@Common.QuickInfo": "Transp. Order Item Load Consumption Quantity UoM"
+    },
+    "TranspOrdItmNrmdLdCnsnQuantity": {
+     "type": "cds.Decimal",
+     "precision": 31,
+     "scale": 14,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Measures.Unit": {
+      "=": "TranspOrdItmNrmdLdCnsnQtyUnit"
+     },
+     "@Common.Label": "ItemNormalized Load Consumption Quantity",
+     "@Common.QuickInfo": "Transp. Order Item Normalized Load Consumption Quantity"
+    },
+    "TranspOrdItmNrmdLdCnsnQtyUnit": {
+     "type": "cds.String",
+     "length": 3,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "UnitOfMeasure",
+     "@Common.IsUnit": true,
+     "@Core.Computed": true,
+     "@Common.Label": "Item Normalized Load Consump. Qty. UoM",
+     "@Common.QuickInfo": "Transp. Order Item Normalized Load Consumption Quantity UoM"
+    },
+    "TranspOrdItemIsDangerousGood": {
+     "type": "cds.Boolean",
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.Label": "Item is Dangerous Goods",
+     "@Common.QuickInfo": "Transportation Order Item is Dangerous Goods"
+    },
+    "EU_TrOrdItemDngrsGdsADRPtsQty": {
+     "type": "cds.Decimal",
+     "precision": 31,
+     "scale": 14,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Measures.Unit": {
+      "=": "EU_TrOrdItemDngrsGdsADRPtsUnit"
+     },
+     "@Common.Label": "Item DG Exemption Points",
+     "@Common.QuickInfo": "Item Dangerous Goods Exemption Points"
+    },
+    "EU_TrOrdItemDngrsGdsADRPtsUnit": {
+     "type": "cds.String",
+     "length": 3,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "UnitOfMeasure",
+     "@Common.IsUnit": true,
+     "@Core.Computed": true,
+     "@Common.Label": "Item DG Exemption Points UoM",
+     "@Common.QuickInfo": "Transp. Order Item UoM for ADR 1.1.3.6 DG Exemption Points"
+    },
+    "TranspOrdItemMatlFreightGroup": {
+     "type": "cds.String",
+     "length": 8,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Item Material Freight Group",
+     "@Common.QuickInfo": "Transportation Order Item Material Freight Group"
+    },
+    "TrOrdItemTransportationGroup": {
+     "type": "cds.String",
+     "length": 4,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Item Transportation Group",
+     "@Common.QuickInfo": "Transportation Order Item Transportation Group"
+    },
+    "TranspOrdItemProductID": {
+     "type": "cds.String",
+     "length": 40,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "Product",
+     "@Core.Computed": true,
+     "@Common.Label": "Item Product ID",
+     "@Common.QuickInfo": "Transportation Order Item Product ID"
+    },
+    "IncotermsClassification": {
+     "type": "cds.String",
+     "length": 3,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "IncotermsClassification",
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Item Incoterms Classification Code",
+     "@Common.QuickInfo": "Transportation Order Item Incoterms Classification Code"
+    },
+    "TrOrdItemIncotermsLocationUUID": {
+     "type": "cds.UUID",
+     "@Common.SAPObjectNodeTypeReference": "Location",
+     "@Core.Computed": true,
+     "@Common.Label": "Item Incoterms Location UUID",
+     "@Common.QuickInfo": "Transp. Order Item Incoterms Location UUID"
+    },
+    "TranspOrdItemIncotermsLocation": {
+     "type": "cds.String",
+     "length": 20,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.Label": "Item Incoterms Location",
+     "@Common.QuickInfo": "Transportation Order Item Incoterms Location"
+    },
+    "TranspOrdItemCargoIsHighValue": {
+     "type": "cds.Boolean",
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.Label": "Item High-Value Cargo Indicator",
+     "@Common.QuickInfo": "Transportation Order Item High-Value Cargo Indicator",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=%2FSCMTMS%2FVDM_ITM_HVC_IND"
+    },
+    "TranspOrdItemWarehouseCategory": {
+     "type": "cds.String",
+     "length": 1,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "TranspWarehouseCategory",
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Item Warehouse Category",
+     "@Common.QuickInfo": "Transportation Order Item Warehouse Category"
+    },
+    "TranspOrdItemWarehouseNumber": {
+     "type": "cds.String",
+     "length": 4,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Item Warehouse Number",
+     "@Common.QuickInfo": "Transportation Order Item Warehouse Number"
+    },
+    "TranspOrdItemShippingCondition": {
+     "type": "cds.String",
+     "length": 2,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "ShippingCondition",
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Item Service Level - Sales",
+     "@Common.QuickInfo": "Transportation Order Item Service Level - Sales"
+    },
+    "TranspOrdItemTemperatureUnit": {
+     "type": "cds.String",
+     "length": 3,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "UnitOfMeasure",
+     "@Common.IsUnit": true,
+     "@Core.Computed": true,
+     "@Common.Label": "Item Temperature Unit",
+     "@Common.QuickInfo": "Transportation Order Item Unit of Measure of Temperature"
+    },
+    "TranspOrdItmMinTemp": {
+     "type": "cds.Decimal",
+     "precision": 7,
+     "scale": 2,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Measures.Unit": {
+      "=": "TranspOrdItemTemperatureUnit"
+     },
+     "@Common.Label": "Item Minimum Control Temperature",
+     "@Common.QuickInfo": "Transportation Order Item Minimum Control Temperature"
+    },
+    "TranspOrdItmMaxTemp": {
+     "type": "cds.Decimal",
+     "precision": 7,
+     "scale": 2,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Measures.Unit": {
+      "=": "TranspOrdItemTemperatureUnit"
+     },
+     "@Common.Label": "Item Maximum Control Temperature",
+     "@Common.QuickInfo": "Transportation Order Item Maximum Control Temperature"
+    },
+    "TranspOrdItemHndlgExecStatus": {
+     "type": "cds.String",
+     "length": 2,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "TranspOrdItemHndlgExecStatus",
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Item Handling Execution Status",
+     "@Common.QuickInfo": "Transportation Order Item Handling Execution Status"
+    },
+    "TranspOrdItemPackageID": {
+     "type": "cds.String",
+     "length": 35,
+     "notNull": true,
+     "@Common.Label": "Item Package ID",
+     "@Common.QuickInfo": "Transportation Order Item Package ID"
+    },
+    "TranspOrdItemExternalPackageID": {
+     "type": "cds.String",
+     "length": 35,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.Label": "Item External Package ID",
+     "@Common.QuickInfo": "Transportation Order Item External Package ID",
+     "@Common.DocumentationRef": "urn:sap-com:documentation:key?=type=DE&id=%2FSCMTMS%2FVDM_ITM_PKG_ID_EXT"
+    },
+    "TranspOrdItemGdsMovementStatus": {
+     "type": "cds.String",
+     "length": 1,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "TranspOrdGoodsMovementStatus",
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Item Delivery Goods Movement Status",
+     "@Common.QuickInfo": "Transp. Order Item Delivery Goods Movement Status"
+    },
+    "TranspOrdItemNodeHasError": {
+     "type": "cds.Boolean",
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.Label": "Has Error on Item Node Instance",
+     "@Common.QuickInfo": "Transportation Order Item Has Error on Node Instance"
+    },
+    "_FreightUnit": {
+     "type": "cds.Association",
+     "target": "sap_s4_OP_API_FREIGHTUNIT_0001_v1.FreightUnit",
+     "cardinality": {
+      "max": 1
+     },
+     "on": [
+      {
+       "ref": [
+        "_FreightUnit",
+        "TransportationOrderUUID"
+       ]
+      },
+      "=",
+      {
+       "ref": [
+        "TransportationOrderUUID"
+       ]
+      }
+     ]
+    },
+    "_FreightUnitItemDocRef": {
+     "type": "cds.Composition",
+     "target": "sap_s4_OP_API_FREIGHTUNIT_0001_v1.FreightUnitItemDocRef",
+     "cardinality": {
+      "max": "*"
+     },
+     "on": [
+      {
+       "ref": [
+        "_FreightUnitItemDocRef",
+        "_FreightUnitItem"
+       ]
+      },
+      "=",
+      {
+       "ref": [
+        "$self"
+       ]
+      }
+     ],
+     "@Common.Composition": true
+    }
+   },
+   "@Common.Label": "Freight Unit Item",
+   "@Capabilities.SearchRestrictions.Searchable": false,
+   "@Capabilities.InsertRestrictions.Insertable": false,
+   "@Capabilities.DeleteRestrictions.Deletable": false,
+   "@Capabilities.UpdateRestrictions.Updatable": false,
+   "@Capabilities.UpdateRestrictions.NonUpdatableNavigationProperties": [
+    "_FreightUnit",
+    "_FreightUnitItemDocRef"
+   ],
+   "@Capabilities.UpdateRestrictions.QueryOptions.SelectSupported": true,
+   "@Capabilities.FilterRestrictions.FilterExpressionRestrictions": [
+    {
+     "Property": {
+      "=": "TranspOrdItemGrossWeight"
+     },
+     "AllowedExpressions": "MultiValue"
+    },
+    {
+     "Property": {
+      "=": "TranspOrdItemGrossVolume"
+     },
+     "AllowedExpressions": "MultiValue"
+    },
+    {
+     "Property": {
+      "=": "TranspOrdItemNetWeight"
+     },
+     "AllowedExpressions": "MultiValue"
+    },
+    {
+     "Property": {
+      "=": "TranspOrdItemQuantity"
+     },
+     "AllowedExpressions": "MultiValue"
+    },
+    {
+     "Property": {
+      "=": "TranspOrdItemAltvQty"
+     },
+     "AllowedExpressions": "MultiValue"
+    },
+    {
+     "Property": {
+      "=": "TranspOrdItemBaseQty"
+     },
+     "AllowedExpressions": "MultiValue"
+    },
+    {
+     "Property": {
+      "=": "TranspOrdItemTareWeight"
+     },
+     "AllowedExpressions": "MultiValue"
+    },
+    {
+     "Property": {
+      "=": "TranspOrdItemLength"
+     },
+     "AllowedExpressions": "MultiValue"
+    },
+    {
+     "Property": {
+      "=": "TranspOrdItemWidth"
+     },
+     "AllowedExpressions": "MultiValue"
+    },
+    {
+     "Property": {
+      "=": "TranspOrdItemHeight"
+     },
+     "AllowedExpressions": "MultiValue"
+    },
+    {
+     "Property": {
+      "=": "TranspOrdItemGoodsValueAmount"
+     },
+     "AllowedExpressions": "MultiValue"
+    },
+    {
+     "Property": {
+      "=": "TranspOrdItmCnsmpnLoadQuantity"
+     },
+     "AllowedExpressions": "MultiValue"
+    },
+    {
+     "Property": {
+      "=": "TranspOrdItmNrmdLdCnsnQuantity"
+     },
+     "AllowedExpressions": "MultiValue"
+    },
+    {
+     "Property": {
+      "=": "EU_TrOrdItemDngrsGdsADRPtsQty"
+     },
+     "AllowedExpressions": "MultiValue"
+    },
+    {
+     "Property": {
+      "=": "TranspOrdItmMinTemp"
+     },
+     "AllowedExpressions": "MultiValue"
+    },
+    {
+     "Property": {
+      "=": "TranspOrdItmMaxTemp"
+     },
+     "AllowedExpressions": "MultiValue"
+    }
+   ]
+  },
+  "sap_s4_OP_API_FREIGHTUNIT_0001_v1.FreightUnitItemDocRef": {
+   "kind": "entity",
+   "@cds.external": true,
+   "@cds.persistence.skip": true,
+   "elements": {
+    "TranspOrdItemDocReferenceUUID": {
+     "key": true,
+     "type": "cds.UUID",
+     "notNull": true,
+     "@Common.Text": {
+      "=": "TranspOrdItemDocReferenceID"
+     },
+     "@Core.Computed": true,
+     "@Common.Label": "Item Document Reference UUID",
+     "@Common.QuickInfo": "Transportation Order Item Document Reference UUID"
+    },
+    "TransportationOrderUUID": {
+     "type": "cds.UUID",
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "FreightUnit",
+     "@Core.Computed": true,
+     "@Common.Label": "Transportation Order UUID"
+    },
+    "TransportationOrderItemUUID": {
+     "type": "cds.UUID",
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "FreightUnitItem",
+     "@Core.Computed": true,
+     "@Common.Label": "Item UUID",
+     "@Common.QuickInfo": "Transportation Order Item UUID"
+    },
+    "TranspOrdItemDocReferenceID": {
+     "type": "cds.String",
+     "length": 35,
+     "notNull": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Business Transaction Document",
+     "@Common.QuickInfo": "Business Transaction Document of Transportation Order Item"
+    },
+    "TranspOrdItemDocReferenceType": {
+     "type": "cds.String",
+     "length": 5,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "TranspBizTransacDocTypeCode",
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Doc. Type for Biz. Transaction of Item",
+     "@Common.QuickInfo": "Document Type for Business Transaction of Transp Order Item"
+    },
+    "TranspOrdItemDocRefItemType": {
+     "type": "cds.String",
+     "length": 3,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "TranspBizTransacDocItmTypeCode",
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Biz Transaction Doc Item Type of Item",
+     "@Common.QuickInfo": "Biz Transaction Doc Item Type Code of Transp Order Item"
+    },
+    "TranspOrdItmDocReferenceItemID": {
+     "type": "cds.String",
+     "length": 10,
+     "notNull": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Document Item for Business Transaction"
+    },
+    "TranspOrdItmDocRefDate": {
+     "type": "cds.Date",
+     "@Common.Label": "Business Transaction Doc Date of Item",
+     "@Common.QuickInfo": "Business Transaction Document Date of Transp Order Item"
+    },
+    "TranspOrdItemDocRefIssuerName": {
+     "type": "cds.String",
+     "length": 40,
+     "notNull": true,
+     "@Common.Label": "Issuing Party of Biz Trans. Doc of Item",
+     "@Common.QuickInfo": "Issuing Party of Biz Transaction Doc of Transp Order Item"
+    },
+    "_FreightUnit": {
+     "type": "cds.Association",
+     "target": "sap_s4_OP_API_FREIGHTUNIT_0001_v1.FreightUnit",
+     "cardinality": {
+      "max": 1
+     },
+     "on": [
+      {
+       "ref": [
+        "_FreightUnit",
+        "TransportationOrderUUID"
+       ]
+      },
+      "=",
+      {
+       "ref": [
+        "TransportationOrderUUID"
+       ]
+      }
+     ]
+    },
+    "_FreightUnitItem": {
+     "type": "cds.Association",
+     "target": "sap_s4_OP_API_FREIGHTUNIT_0001_v1.FreightUnitItem",
+     "cardinality": {
+      "max": 1
+     },
+     "on": [
+      {
+       "ref": [
+        "_FreightUnitItem",
+        "TransportationOrderItemUUID"
+       ]
+      },
+      "=",
+      {
+       "ref": [
+        "TransportationOrderItemUUID"
+       ]
+      }
+     ]
+    }
+   },
+   "@Common.Label": "Freight Unit Item Document Reference",
+   "@Capabilities.SearchRestrictions.Searchable": false,
+   "@Capabilities.InsertRestrictions.Insertable": false,
+   "@Capabilities.DeleteRestrictions.Deletable": false,
+   "@Capabilities.UpdateRestrictions.Updatable": false,
+   "@Capabilities.UpdateRestrictions.NonUpdatableNavigationProperties": [
+    "_FreightUnit",
+    "_FreightUnitItem"
+   ],
+   "@Capabilities.UpdateRestrictions.QueryOptions.SelectSupported": true
+  },
+  "sap_s4_OP_API_FREIGHTUNIT_0001_v1.FreightUnitStage": {
+   "kind": "entity",
+   "@cds.external": true,
+   "@cds.persistence.skip": true,
+   "elements": {
+    "TransportationOrderStageUUID": {
+     "key": true,
+     "type": "cds.UUID",
+     "notNull": true,
+     "@Common.Text": {
+      "=": "TransportationOrderStage"
+     },
+     "@Core.Computed": true,
+     "@Common.Label": "Stage UUID",
+     "@Common.QuickInfo": "Transportation Order Stage UUID"
+    },
+    "TransportationOrderUUID": {
+     "type": "cds.UUID",
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "FreightUnit",
+     "@Core.Computed": true,
+     "@Common.Label": "Transportation Order UUID"
+    },
+    "TranspOrdStageSrceStopUUID": {
+     "type": "cds.UUID",
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "FreightUnitStop",
+     "@Core.Computed": true,
+     "@Common.Label": "Stage Source Stop UUID",
+     "@Common.QuickInfo": "Transportation Order Stage Source Stop UUID"
+    },
+    "TranspOrdStageDestStopUUID": {
+     "type": "cds.UUID",
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "FreightUnitStop",
+     "@Core.Computed": true,
+     "@Common.Label": "Stage Destination Stop UUID",
+     "@Common.QuickInfo": "Transportation Order Stage Destination Stop UUID"
+    },
+    "TransportationOrderStage": {
+     "type": "cds.String",
+     "length": 10,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Stage",
+     "@Common.QuickInfo": "Transportation Order Stage"
+    },
+    "TrOrdStgeStopSuccessorCategory": {
+     "type": "cds.String",
+     "length": 1,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "TrOrdStgeStopSuccessorCategory",
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Successor Category",
+     "@Common.Heading": "Successor Category of Stop",
+     "@Common.QuickInfo": "Successor Category of Stop"
+    },
+    "TranspOrdStageType": {
+     "type": "cds.String",
+     "length": 3,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "TransportationOrderStageType",
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Stage Type",
+     "@Common.QuickInfo": "Transportation Order Stage Type"
+    },
+    "TranspOrdStageCategory": {
+     "type": "cds.String",
+     "length": 1,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "TranspOrderStageCategory",
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Stage Category",
+     "@Common.QuickInfo": "Transportation Order Stage Category"
+    },
+    "TranspOrdStageMeansOfTransport": {
+     "type": "cds.String",
+     "length": 10,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "TransportationMeansOfTransport",
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Stage Means of Transport",
+     "@Common.QuickInfo": "Transportation Order Stage Means of Transport"
+    },
+    "TranspOrdStageTranspMode": {
+     "type": "cds.String",
+     "length": 2,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "TransportationMode",
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Stage Transportation Mode",
+     "@Common.QuickInfo": "Transportation Order Stage Transportation Mode"
+    },
+    "TranspOrdStageCarrierUUID": {
+     "type": "cds.UUID",
+     "@Common.Label": "Stage Carrier UUID",
+     "@Common.QuickInfo": "Transportation Order Stage Carrier UUID"
+    },
+    "TranspOrdStageCarrier": {
+     "type": "cds.String",
+     "length": 10,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "BusinessPartner",
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Stage Carrier",
+     "@Common.QuickInfo": "Transportation Order Stage Carrier"
+    },
+    "TranspOrdStagePayerCompanyCode": {
+     "type": "cds.String",
+     "length": 4,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "CompanyCode",
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Stage Payer Company Code",
+     "@Common.QuickInfo": "Transportation Order Stage Payer Company Code"
+    },
+    "PayerCompanyOrgExternalID": {
+     "type": "cds.String",
+     "length": 20,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "TransportationCompanyOrg",
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Stage Payer Company Organization",
+     "@Common.QuickInfo": "Transportation Order Stage Payer Company Organization"
+    },
+    "TranspOrdStageDistance": {
+     "type": "cds.Decimal",
+     "precision": 28,
+     "scale": 3,
+     "notNull": true,
+     "@Measures.Unit": {
+      "=": "TranspOrdStageDistanceUnit"
+     },
+     "@Common.Label": "Stage Distance",
+     "@Common.QuickInfo": "Transportation Order Stage Distance"
+    },
+    "TranspOrdStageDistanceUnit": {
+     "type": "cds.String",
+     "length": 3,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "UnitOfMeasure",
+     "@Common.IsUnit": true,
+     "@Common.Label": "Stage Distance Unit",
+     "@Common.QuickInfo": "Transportation Order Stage Distance Unit"
+    },
+    "TranspOrdStageNetDuration": {
+     "type": "cds.Decimal",
+     "precision": 11,
+     "notNull": true,
+     "@Common.Label": "Stage Net Duration",
+     "@Common.QuickInfo": "Transportation Order Stage Net Duration in hhmmss"
+    },
+    "TranspOrdStagePlnStatus": {
+     "type": "cds.String",
+     "length": 1,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "TranspOrderStagePlanningStatus",
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Stage Planning Status",
+     "@Common.QuickInfo": "Transportation Order Stage Plan Status"
+    },
+    "TranspOrdStageNodeHasError": {
+     "type": "cds.Boolean",
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.Label": "Has Error on Stage Node Instance",
+     "@Common.QuickInfo": "Transportation Order Stage Has Error on Node Instance"
+    },
+    "TranspOrdStgeIsNotPlngRelevant": {
+     "type": "cds.Boolean",
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.Label": "Stage Planning Not Relevance",
+     "@Common.QuickInfo": "Transportation Order Stage Planning Not Relevance"
+    },
+    "_FreightUnit": {
+     "type": "cds.Association",
+     "target": "sap_s4_OP_API_FREIGHTUNIT_0001_v1.FreightUnit",
+     "cardinality": {
+      "max": 1
+     },
+     "on": [
+      {
+       "ref": [
+        "_FreightUnit",
+        "TransportationOrderUUID"
+       ]
+      },
+      "=",
+      {
+       "ref": [
+        "TransportationOrderUUID"
+       ]
+      }
+     ]
+    },
+    "_FreightUnitStageDestStop": {
+     "type": "cds.Association",
+     "target": "sap_s4_OP_API_FREIGHTUNIT_0001_v1.FreightUnitStop",
+     "cardinality": {
+      "max": 1
+     }
+    },
+    "_FreightUnitStageSrceStop": {
+     "type": "cds.Association",
+     "target": "sap_s4_OP_API_FREIGHTUNIT_0001_v1.FreightUnitStop",
+     "cardinality": {
+      "max": 1
+     },
+     "on": [
+      {
+       "ref": [
+        "_FreightUnitStageSrceStop",
+        "TransportationOrderStopUUID"
+       ]
+      },
+      "=",
+      {
+       "ref": [
+        "TranspOrdStageSrceStopUUID"
+       ]
+      }
+     ]
+    }
+   },
+   "@Common.Label": "Freight Unit Stage",
+   "@Capabilities.SearchRestrictions.Searchable": false,
+   "@Capabilities.InsertRestrictions.Insertable": false,
+   "@Capabilities.DeleteRestrictions.Deletable": false,
+   "@Capabilities.UpdateRestrictions.Updatable": false,
+   "@Capabilities.UpdateRestrictions.NonUpdatableNavigationProperties": [
+    "_FreightUnit",
+    "_FreightUnitStageDestStop",
+    "_FreightUnitStageSrceStop"
+   ],
+   "@Capabilities.UpdateRestrictions.QueryOptions.SelectSupported": true,
+   "@Capabilities.FilterRestrictions.FilterExpressionRestrictions": [
+    {
+     "Property": {
+      "=": "TranspOrdStageDistance"
+     },
+     "AllowedExpressions": "MultiValue"
+    }
+   ]
+  },
+  "sap_s4_OP_API_FREIGHTUNIT_0001_v1.FreightUnitStop": {
+   "kind": "entity",
+   "@cds.external": true,
+   "@cds.persistence.skip": true,
+   "elements": {
+    "TransportationOrderStopUUID": {
+     "key": true,
+     "type": "cds.UUID",
+     "notNull": true,
+     "@Common.Text": {
+      "=": "TransportationOrderStop"
+     },
+     "@Core.Computed": true,
+     "@Common.Label": "Stop UUID",
+     "@Common.QuickInfo": "Transportation Order Stop UUID"
+    },
+    "TransportationOrderUUID": {
+     "type": "cds.UUID",
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "FreightUnit",
+     "@Core.Computed": true,
+     "@Common.Label": "Transportation Order UUID"
+    },
+    "TransportationOrderStop": {
+     "type": "cds.String",
+     "length": 10,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Stop",
+     "@Common.QuickInfo": "Transportation Order Stop"
+    },
+    "TranspOrdStopCategory": {
+     "type": "cds.String",
+     "length": 1,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "TranspOrderStopCategory",
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Stop Category"
+    },
+    "TranspOrdStopLocation": {
+     "type": "cds.String",
+     "length": 20,
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.Label": "Stop Location",
+     "@Common.QuickInfo": "Transportation Order Stop Location"
+    },
+    "TranspOrdStopLocUNCode": {
+     "type": "cds.String",
+     "length": 5,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "TranspLocationUNCode",
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Stop Location UN Code",
+     "@Common.QuickInfo": "Transportation Order Stop Location United Nations Code"
+    },
+    "TranspOrdStopLocIATACode": {
+     "type": "cds.String",
+     "length": 3,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "TranspLocationIATACode",
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Stop Location IATA Code",
+     "@Common.QuickInfo": "Transportation Order Stop Location IATA Code"
+    },
+    "TranspOrdStopLocationAddlUUID": {
+     "type": "cds.UUID",
+     "@Common.Label": "Stop Location Additional UUID",
+     "@Common.QuickInfo": "Transportation Ord Stop Location Additional UUID"
+    },
+    "TranspOrdStopLocationUUID": {
+     "type": "cds.UUID",
+     "@Common.SAPObjectNodeTypeReference": "Location",
+     "@Core.Computed": true,
+     "@Common.Label": "Stop Location UUID",
+     "@Common.QuickInfo": "Transportation Order Stop Location UUID (CHAR22)"
+    },
+    "TranspOrdStopSequencePosition": {
+     "type": "cds.String",
+     "length": 1,
+     "notNull": true,
+     "@Common.SAPObjectNodeTypeReference": "TranspOrdStopSequencePosition",
+     "@Core.Computed": true,
+     "@Common.IsUpperCase": true,
+     "@Common.Label": "Stop Position",
+     "@Common.Heading": "Stop Position in Transportation Stop Sequence",
+     "@Common.QuickInfo": "Stop Position in Transportation Stop Sequence"
+    },
+    "TranspOrdStopPlanTranspDteTme": {
+     "type": "cds.DateTime",
+     "@odata.Precision": 0,
+     "@odata.Type": "Edm.DateTimeOffset",
+     "@Common.Label": "Stop Planned Departure/Arrival Date Time",
+     "@Common.QuickInfo": "Transp. Order Stop Planned Departure/Arrival Date Time"
+    },
+    "TranspOrdStopSelDateTime": {
+     "type": "cds.DateTime",
+     "@odata.Precision": 0,
+     "@odata.Type": "Edm.DateTimeOffset",
+     "@Core.Computed": true,
+     "@Common.Label": "Stop Selection DateTime",
+     "@Common.QuickInfo": "Transportation Order Stop Selection DateTime"
+    },
+    "TranspOrdStopAccptblStrtDteTme": {
+     "type": "cds.DateTime",
+     "@odata.Precision": 0,
+     "@odata.Type": "Edm.DateTimeOffset",
+     "@Common.Label": "Stop Acceptable Start Date Time",
+     "@Common.QuickInfo": "Transportation Order Stop Acceptable Start Date Time"
+    },
+    "TranspOrdStopReqStartDteTme": {
+     "type": "cds.DateTime",
+     "@odata.Precision": 0,
+     "@odata.Type": "Edm.DateTimeOffset",
+     "@Common.Label": "Stop Requested Start Date Time",
+     "@Common.QuickInfo": "Transportation Order Stop Requested Start Date Time"
+    },
+    "TranspOrdStopReqEndDteTme": {
+     "type": "cds.DateTime",
+     "@odata.Precision": 0,
+     "@odata.Type": "Edm.DateTimeOffset",
+     "@Common.Label": "Stop Requested End Date Time",
+     "@Common.QuickInfo": "Transportation Order Stop Requested End Date Time"
+    },
+    "TranspOrdStopAccptblEndDteTme": {
+     "type": "cds.DateTime",
+     "@odata.Precision": 0,
+     "@odata.Type": "Edm.DateTimeOffset",
+     "@Common.Label": "Stop Acceptable End Date Time",
+     "@Common.QuickInfo": "Transportation Order Stop Acceptable End Date Time"
+    },
+    "TrOrdStopDaGdsDocnCtffDateTime": {
+     "type": "cds.DateTime",
+     "@odata.Precision": 0,
+     "@odata.Type": "Edm.DateTimeOffset",
+     "@Core.Computed": true,
+     "@Common.Label": "Stop DngrsGds Docn. Cut-Off Date Time",
+     "@Common.QuickInfo": "Transp. Order Stop Dangerous Goods Docn. Cut-Off Date Time"
+    },
+    "TranspOrdStopCapPlngStrtDteTme": {
+     "type": "cds.DateTime",
+     "@odata.Precision": 0,
+     "@odata.Type": "Edm.DateTimeOffset",
+     "@Core.Computed": true,
+     "@Common.Label": "Stop Capacity Planning Start Date Time",
+     "@Common.QuickInfo": "Transportation Order Stop Capacity Planning Start Date Time"
+    },
+    "TranspOrdStopCapPlngEndDteTme": {
+     "type": "cds.DateTime",
+     "@odata.Precision": 0,
+     "@odata.Type": "Edm.DateTimeOffset",
+     "@Core.Computed": true,
+     "@Common.Label": "Stop Capacity Planning End Date Time",
+     "@Common.QuickInfo": "Transportation Order Stop Capacity Planning End Date Time"
+    },
+    "TranspOrdStopNodeHasError": {
+     "type": "cds.Boolean",
+     "notNull": true,
+     "@Core.Computed": true,
+     "@Common.Label": "Has Error on Stop Node Instance",
+     "@Common.QuickInfo": "Transportation Order Stop Has Error on Node Instance"
+    },
+    "_FreightUnit": {
+     "type": "cds.Association",
+     "target": "sap_s4_OP_API_FREIGHTUNIT_0001_v1.FreightUnit",
+     "cardinality": {
+      "max": 1
+     },
+     "on": [
+      {
+       "ref": [
+        "_FreightUnit",
+        "TransportationOrderUUID"
+       ]
+      },
+      "=",
+      {
+       "ref": [
+        "TransportationOrderUUID"
+       ]
+      }
+     ]
+    },
+    "_FreightUnitStage": {
+     "type": "cds.Composition",
+     "target": "sap_s4_OP_API_FREIGHTUNIT_0001_v1.FreightUnitStage",
+     "cardinality": {
+      "max": "*"
+     },
+     "on": [
+      {
+       "ref": [
+        "_FreightUnitStage",
+        "_FreightUnitStageSrceStop"
+       ]
+      },
+      "=",
+      {
+       "ref": [
+        "$self"
+       ]
+      }
+     ],
+     "@Common.Composition": true
+    }
+   },
+   "@Common.Label": "Freight Unit Stop",
+   "@Capabilities.SearchRestrictions.Searchable": false,
+   "@Capabilities.InsertRestrictions.Insertable": false,
+   "@Capabilities.DeleteRestrictions.Deletable": false,
+   "@Capabilities.UpdateRestrictions.Updatable": false,
+   "@Capabilities.UpdateRestrictions.NonUpdatableNavigationProperties": [
+    "_FreightUnit",
+    "_FreightUnitStage"
+   ],
+   "@Capabilities.UpdateRestrictions.QueryOptions.SelectSupported": true
+  }
+ }
+}
