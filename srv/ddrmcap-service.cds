@@ -65,6 +65,7 @@ service DDRMService @(requires: 'authenticated-user') {
     entity SalesOrder                   as projection on db.SalesOrder;
     entity InboundDelivery              as projection on db.InboundDelivery;
     entity OutboundDelivery             as projection on db.OutboundDelivery;
+    entity OutboundDeliveryItem             as projection on db.OutboundDeliveryItem;
     entity FreightOrder                 as projection on db.FreightOrder;
     entity FreightBooking               as projection on db.FreightBooking;
 

@@ -39,7 +39,7 @@ module.exports = async (srv) => {
         const { FreightUnit, FreightUnitDocumentReference, FreightUnitEvent, FreightUnitItem, FreightUnitItemDocRef, FreightUnitStage } = s4hanaFreightUnit.entities;
         const { FreightBooking } = s4hanaFreightBooking.entities;
         const { A_InbDeliveryHeader } = s4hanaInboundDelivery.entities;
-        const { A_OutbDeliveryHeader } = s4hanaOutboundDelivery.entities;
+        const { A_OutbDeliveryHeader, A_OutbDeliveryItem } = s4hanaOutboundDelivery.entities;
         const { A_BusinessPartner } = s4hanaBusinessPartner.entities;
         const { A_BusinessPartnerAddress } = s4hanaBusinessPartner.entities;
         const { Plant } = s4hanaPlant.entities;
@@ -109,8 +109,11 @@ module.exports = async (srv) => {
         }
         else if (objectType.endsWith("OutboundDelivery")) {
             console.log("=====>>>>Outbound Delivery >>>");
-            // result  = await s4hanaOutboundDelivery.run(SELECT.from(A_OutbDeliveryHeader).columns('DeliveryDocument', 'SoldToParty'));
-            result = await s4hanaOutboundDelivery.run(SELECT.from(A_OutbDeliveryHeader));
+             result = await s4hanaOutboundDelivery.run(SELECT.from(A_OutbDeliveryHeader));
+        }
+        else if (objectType.endsWith("OutboundDeliveryItem")) {
+            console.log("=====>>>>Outbound Delivery Item >>>");
+             result = await s4hanaOutboundDelivery.run(SELECT.from(A_OutbDeliveryItem));
         }
         else if (objectType.endsWith("BusinessPartner")) {
             console.log("=====>>>>BusinessPartner >>>");

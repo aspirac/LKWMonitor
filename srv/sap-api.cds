@@ -67,6 +67,7 @@ service InboundDeliveryService @(path: '/InboundDelivery') {
 service OutboundDeliveryService @(path: '/OutboundDelivery') {
 
     entity OutboundDelivery as projection on outboundDelivery.A_OutbDeliveryHeader;
+    entity OutboundDeliveryItem as projection on outboundDelivery.A_OutbDeliveryItem;
 
 };
 

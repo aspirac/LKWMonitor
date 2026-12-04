@@ -1022,6 +1022,12 @@ annotate service.ProcessSAPDocumentIn with {
     }
 };
 
+annotate service.SAPDocument {
+  DocNumber @Sisn.hierarchy.node.for;
+  hierarchyLevel @Sisn.hierarchy.level.for;
+  parentNodeID @Sisn.hierarchy.parent.node.for;
+  drillState @Sisn.hierarchy.drill.state.for;
+}
 
 annotate service.ProcessSAPDocumentOut with {
     to_SapDocument @Common.ValueList: {
@@ -1083,23 +1089,4 @@ annotate service.ProcessSAPDocumentOut with {
 };
 
 
-/*
-annotate service.Process with {
-    typeCaseId @Common.ValueList: {
-        $Type         : 'Common.ValueListType',
-        CollectionPath: 'TypeCase',
-        Parameters    : [
-            {
-                $Type            : 'Common.ValueListParameterInOut',
-                LocalDataProperty: typeCaseId_ID,
-                ValueListProperty: 'ID',
-            },
-            {
-                $Type            : 'Common.ValueListParameterDisplayOnly',
-                ValueListProperty: 'description',
-            },
-        ],
-    }
-};
 
-*/
