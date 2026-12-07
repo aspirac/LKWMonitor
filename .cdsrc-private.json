@@ -1,6 +1,17 @@
 {
   "requires": {
     "[hybrid]": {
+       "CpiService": {
+          "kind": "rest",
+          "credentials": {
+            "destination": "CPI_Integration",
+             "proxyConfiguration": {
+            "host": "127.0.0.1",
+            "port": 8887,
+            "protocol": "http"
+          }
+          }
+        },
       "OP_API_SALES_ORDER_SRV_0001": {
         "kind": "odata-v2",
         "model": "srv/external/OP_API_SALES_ORDER_SRV_0001",
@@ -18,7 +29,7 @@
       },
       "sap_s4_OP_API_FREIGHTORDER_0001_v1": {
         "kind": "odata-v4",
-        "model": "srv/external/sap-s4-OP_API_FREIGHTORDER_0001-v1",
+        "model": "srv/external/CE_FREIGHTUNIT_0001",
         "credentials": {
           "url": "http://S4HANA_D400.dest",
           "path": "/sap/opu/odata4/sap/api_freightorder_2/srvd_a2x/sap/freightorder/0001",
@@ -31,14 +42,12 @@
         "csrf": true,
         "csrfInBatch": true
       },
-
-     
-         "sap_s4_OP_API_FREIGHTUNIT_0001_v1": {
+      "CE_FREIGHTUNIT_0001": {
         "kind": "odata-v4",
         "model": "srv/external/sap-s4-OP_API_FREIGHTUNIT_0001-v1",
         "credentials": {
           "url": "http://S4HANA_D400.dest",
-          "path": "/sap/opu/odata4/sap/api_freightunit_2/srvd_a2x/sap/freightunit/0001",
+          "path": "/sap/opu/odata4/sap/api_freightunit/srvd_a2x/sap/freightunit/0001",
           "proxyConfiguration": {
             "host": "127.0.0.1",
             "port": 8887,

@@ -77,7 +77,8 @@ class DDRMService extends cds.ApplicationService {
     this.on('updateSAPDocuments', 'Process', async (req) => {
       debugger;
       var results = [];
-      results = await this._performUpdateSAPDocuments(req, false);
+      console.log('UPDATE FROM HEADER');
+      results = await this._performUpdateSAPDocuments(req, true);
     })
 
     this.on('updateSAPDocuments', 'ProcessSAPDocumentOut.drafts', async req => {
@@ -315,7 +316,7 @@ class DDRMService extends cds.ApplicationService {
     this.after('READ', 'Process.drafts', async (req) => {
       debugger;
       const { Process } = cds.entities;
-      console.log("=====>>>>AFTER READ drafts 1 >>>" );
+      console.log("=====>>>>AFTER READ drafts 1 >>>");
       var PID = currentProcessID;
       var Plant;
       //   Plant = req.data.processPlantID_ID;
@@ -353,9 +354,9 @@ class DDRMService extends cds.ApplicationService {
 
     this.after('READ', 'SAPDocument', async (results, req) => {
       debugger;
-       console.log("READ SAP DOC " + results.length);
+      console.log("READ SAP DOC " + results.length);
       return;
-     
+
       const items = Array.isArray(results) ? results : [results]
       var i = 0;
       for (const sapDocument of items) {
@@ -655,7 +656,7 @@ class DDRMService extends cds.ApplicationService {
             Address: addresse,
             CustomerName: BPName,
             hierarchyLevel: 0,
-            drillState:"expanded"
+            drillState: "expanded"
 
 
           };
@@ -677,7 +678,7 @@ class DDRMService extends cds.ApplicationService {
       }
     }
 
-    this._performUpsertSAPFreightOrders = async function (req, oData, addresses, SAPDocuments) {
+    this._performUpsertSAPFreightOrders = async function (req, oData, addresses, SAPDocuments, SAPFreightOrderDocumentReference) {
       try {
         const { SAPDocument } = cds.entities;
         const { UPSERT, INSERT } = cds.ql;
@@ -701,6 +702,11 @@ class DDRMService extends cds.ApplicationService {
           } else
             addresse = "Sammelladung";
           //     console.log(addresse);
+
+          // retrieve the linked outbound delivery document
+       //   const DeliveryDocument = item.DeliveryDocument;
+       //   const salesOrders = SAPOutboundDeliveryItems.filter(item => item.DeliveryDocument.split(',').indexOf(DeliveryDocument) !== -1)
+
           newSAPDocument = {
             DocNumber: item.FreightOrder,
             DocType: item.FreightOrderType,
@@ -873,18 +879,18 @@ class DDRMService extends cds.ApplicationService {
 
           } else
             addresse = "Sammelladung";
-            const DeliveryDocument = item.DeliveryDocument;
-            const salesOrders = SAPOutboundDeliveryItems.filter(item => item.DeliveryDocument.split(',').indexOf(DeliveryDocument) !== -1)
-            // find the sales order 
-            var parent = '';
-            for (const so of salesOrders){
-              console.log('Sales order : '+ so.ReferenceSDDocument + ' ' +
-                 so.DeliveryDocument + ' ' + so.ReferenceSDDocumentItem +' ' 
-                 + so.ReferenceSDDocumentCategory + ' ' + salesOrders.length);
-                 parent = so.ReferenceSDDocument;
-           
-            }
-             
+          const DeliveryDocument = item.DeliveryDocument;
+          const salesOrders = SAPOutboundDeliveryItems.filter(item => item.DeliveryDocument.split(',').indexOf(DeliveryDocument) !== -1)
+          // find the sales order 
+          var parent = '';
+          for (const so of salesOrders) {
+      //      console.log('Sales order : ' + so.ReferenceSDDocument + ' ' +
+      //        so.DeliveryDocument + ' ' + so.ReferenceSDDocumentItem + ' '
+      //        + so.ReferenceSDDocumentCategory + ' ' + salesOrders.length);
+            parent = so.ReferenceSDDocument;
+
+          }
+        //   console.log('------------------------------');
           newSAPDocument = {
             DocNumber: item.DeliveryDocument,
             DocType: 'NA',
@@ -898,9 +904,9 @@ class DDRMService extends cds.ApplicationService {
             CustomerName: BPName,
             Address: addresse,
             LoadingDateTime: item.LoadingDate,
-            hierarchyLevel:1,
+            hierarchyLevel: 1,
             parentNodeID: parent,
-            drillState : "leaf"
+            drillState: "leaf"
           };
           newSAPDocumentEntries.push(newSAPDocument);
         };
@@ -1070,7 +1076,7 @@ class DDRMService extends cds.ApplicationService {
       }
     }
 
-     this._getSAPSalesOrderItems = async function (req) {
+    this._getSAPSalesOrderItems = async function (req) {
       try {
 
         var s4hanaSalesItems = await cds.connect.to('OP_API_SALES_ORDER_SRV_0001');
@@ -1079,7 +1085,7 @@ class DDRMService extends cds.ApplicationService {
 
         const { A_SalesOrderItem } = s4hanaSalesItems.entities;
         debugger;
-        console.log ("Get Sales Order Items");
+        console.log("Get Sales Order Items");
         var results = [];
 
         results = await s4hanaSalesItems.run(SELECT.from(A_SalesOrderItem).columns('SalesOrder', 'SalesOrderItem'));
@@ -1096,7 +1102,7 @@ class DDRMService extends cds.ApplicationService {
 
       }
     }
-   
+
 
     this._getSAPInboundDelivery = async function (req) {
       try {
@@ -1147,7 +1153,7 @@ class DDRMService extends cds.ApplicationService {
       }
     }
 
-     this._getSAPOutboundDeliveryItems = async function (req) {
+    this._getSAPOutboundDeliveryItems = async function (req) {
       try {
 
 
@@ -1158,8 +1164,8 @@ class DDRMService extends cds.ApplicationService {
         const { A_OutbDeliveryItem } = s4hanaOutboundDelivery.entities;
         debugger;
         var results = [];
-    //     results = await s4hanaOutboundDelivery.run(SELECT.from(A_OutbDeliveryItem).where({ReferenceSDDocumentCategory: { '!=': 'C' } }).columns('ReferenceSDDocument', 'ReferenceSDDocumentItem', 'DeliveryDocument', 'ReferenceSDDocumentCategory'));
-         results = await s4hanaOutboundDelivery.run(SELECT.from(A_OutbDeliveryItem).columns('ReferenceSDDocument', 'ReferenceSDDocumentItem', 'DeliveryDocument', 'ReferenceSDDocumentCategory'));
+        //     results = await s4hanaOutboundDelivery.run(SELECT.from(A_OutbDeliveryItem).where({ReferenceSDDocumentCategory: { '!=': 'C' } }).columns('ReferenceSDDocument', 'ReferenceSDDocumentItem', 'DeliveryDocument', 'ReferenceSDDocumentCategory'));
+        results = await s4hanaOutboundDelivery.run(SELECT.from(A_OutbDeliveryItem).columns('ReferenceSDDocument', 'ReferenceSDDocumentItem', 'DeliveryDocument', 'ReferenceSDDocumentCategory'));
         return results;
       } catch (error) {
         // Handle errors during API call
@@ -1196,6 +1202,31 @@ class DDRMService extends cds.ApplicationService {
       }
     }
 
+    this._getSAPFreightOrderDocumentReference = async function (req) {
+      try {
+
+
+        var s4hanaFreightOrderDocumentReference = await cds.connect.to('sap_s4_OP_API_FREIGHTORDER_0001_v1');
+        var result;
+
+
+        const { FreightOrderDocumentReference } = s4hanaFreightOrderDocumentReference.entities;
+        debugger;
+        var results = [];
+        //     results = await s4hanaOutboundDelivery.run(SELECT.from(A_OutbDeliveryItem).where({ReferenceSDDocumentCategory: { '!=': 'C' } }).columns('ReferenceSDDocument', 'ReferenceSDDocumentItem', 'DeliveryDocument', 'ReferenceSDDocumentCategory'));
+        results = await s4hanaFreightOrderDocumentReference.run(SELECT.from(FreightOrderDocumentReference).columns('TransportationOrderUUID', 'TranspOrdDocReferenceID'));
+        return results;
+      } catch (error) {
+        // Handle errors during API call
+
+        //      console.error(error.message);
+        //      console.log("=====>>>>ERROR >>> getOutboundDelivry");
+        this._errorMessage(error.message, req, "getFreightOrderDocumentReference");
+        return (error.message);
+
+      }
+    }
+
     this._getSAPFreightBooking = async function (req) {
       try {
 
@@ -1224,7 +1255,8 @@ class DDRMService extends cds.ApplicationService {
         var results = [];
         var addresses = [];
         var SAPDocuments = [];
-        var SAPSalesOrderItems = [];
+        //      var SAPSalesOrderItems = [];
+        var SAPFreightOrderDocumentReference = [];
         var SAPOutboundDeliveryItems = [];
         var res;
         var messageString;
@@ -1244,23 +1276,21 @@ class DDRMService extends cds.ApplicationService {
         addresses = await this._getSAPBusinessPartnersAddresses(req);
 
         res = await this._performUpsertBusinessPartners(req, results);
+
         results = await this._getSAPSalesOrder(req);
 
-        SAPSalesOrderItems = await this._getSAPSalesOrderItems(req);
+        //    SAPSalesOrderItems = await this._getSAPSalesOrderItems(req);
         SAPOutboundDeliveryItems = await this._getSAPOutboundDeliveryItems(req);
-
         res = await this._performUpsertSAPSalesOrders(req, results, addresses, SAPDocuments);
-
         results = await this._getSAPInboundDelivery(req);
-
         res = await this._performUpsertSAPInboundDelivery(req, results, addresses, SAPDocuments);
         results = await this._getSAPOutboundDelivery(req);
-
         res = await this._performUpsertSAPOutBoundDelivery(req, results, addresses, SAPDocuments, SAPOutboundDeliveryItems);
+   
+        SAPFreightOrderDocumentReference = await this._getSAPFreightOrderDocumentReference(req);
         results = await this._getSAPFreightOrder(req);
-
-        res = await this._performUpsertSAPFreightOrders(req, results, addresses, SAPDocuments);
-
+        res = await this._performUpsertSAPFreightOrders(req, results, addresses, SAPDocuments, SAPFreightOrderDocumentReference);
+    
         res = await this._performUpsertSAPFreightBookings(req, results, addresses, SAPDocuments);
 
 

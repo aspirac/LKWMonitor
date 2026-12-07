@@ -61,11 +61,11 @@ annotate service.Process with @(
             Action: 'DDRMService.callInterfaceFSE',
             Label : '{@i18n>callinterfaceFSE}',
         },
-   //     {
-   //         $Type : 'UI.DataFieldForAction',
-   //         Action: 'DDRMService.updateSAPDocuments',
-   //         Label : '{@i18n>updateSAPDocuments}',
-   //     },
+        {
+            $Type : 'UI.DataFieldForAction',
+            Action: 'DDRMService.updateSAPDocuments',
+            Label : '{@i18n>updateSAPDocuments}',
+        },
 
     ],
 
@@ -697,11 +697,11 @@ annotate service.ProcessSAPDocumentIn with @(
         SelectionFields    : [],
         LineItem           : [
 
-            {
-               $Type : 'UI.DataFieldForAction',
-                Action: 'DDRMService.updateSAPDocuments',
-                Label : '{@i18n>updateSAPDocuments}',
-            },
+  //          {
+  //             $Type : 'UI.DataFieldForAction',
+  //              Action: 'DDRMService.updateSAPDocuments',
+  //              Label : '{@i18n>updateSAPDocuments}',
+  //          },
             // {
             //                $Type : 'UI.DataFieldForAction',
             //                Action: 'DDRMService.callSAPSalesOrderIn',
@@ -831,13 +831,13 @@ annotate service.ProcessSAPDocumentOut with @(
 
 
         LineItem           : [
-            {
+ //           {
 
-               $Type  : 'UI.DataFieldForAction',
-                Action : 'DDRMService.updateSAPDocuments',
-                Label  : '{@i18n>updateSAPDocuments}',
-   //             visible: false,
-            },
+              // $Type  : 'UI.DataFieldForAction',
+             //   Action : 'DDRMService.updateSAPDocuments',
+            //    Label  : '{@i18n>updateSAPDocuments}',
+   //         //    visible: false,
+           // },
             //        {
             //            $Type : 'UI.DataFieldForAction',
             //            Action: 'DDRMService.callSAPSalesOrderOut',

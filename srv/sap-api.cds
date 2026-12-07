@@ -5,7 +5,7 @@ using {OP_API_SALES_ORDER_SRV_0001 as order} from '../srv/external/OP_API_SALES_
 using {OP_API_INBOUND_DELIVERY_SRV_0002 as inboundDelivery} from '../srv/external/OP_API_INBOUND_DELIVERY_SRV_0002';
 using {OP_API_OUTBOUND_DELIVERY_SRV_0002 as outboundDelivery} from '../srv/external/OP_API_OUTBOUND_DELIVERY_SRV_0002';
 using {sap_s4_OP_API_FREIGHTORDER_0001_v1 as freightOrderServ} from '../srv/external/sap-s4-OP_API_FREIGHTORDER_0001-v1';
-using {sap_s4_OP_API_FREIGHTUNIT_0001_v1 as freightUnitServ} from '../srv/external/sap-s4-OP_API_FREIGHTUNIT_0001-v1';
+using {CE_FREIGHTUNIT_0001 as freightUnitServ} from '../srv/external/CE_FREIGHTUNIT_0001';
 
 using {CE_FREIGHTBOOKING_0001 as freightBooking} from '../srv/external/CE_FREIGHTBOOKING_0001';
 using {OP_API_BUSINESS_PARTNER_SRV as partner} from '../srv/external/OP_API_BUSINESS_PARTNER_SRV';
@@ -34,6 +34,7 @@ service SalesOrderService @(path: '/SalesOrder') {
 service FreightOrderService @(path: '/FreightOrder') {
 
     entity FreightOrder as projection on freightOrderServ.FreightOrder;
+     entity FreightOrderDocumentReference as projection on freightOrderServ.FreightOrderDocumentReference;
 
 };
 
@@ -41,7 +42,7 @@ service FreighUnitService @(path: '/FreightUnit') {
 
     entity FreightUnit as projection on freightUnitServ.FreightUnit;
     entity FreightUnitDocumentReference as projection on freightUnitServ.FreightUnitDocumentReference;
-    entity FreightUnitEvent as projection on freightUnitServ.FreightUnitEvent;
+   // entity FreightUnitEvent as projection on freightUnitServ.FreightUnitEvent;
     entity FreightUnitItem as projection on freightUnitServ.FreightUnitItem;
     entity FreightUnitItemDocRef as projection on freightUnitServ.FreightUnitItemDocRef;
     entity FreightUnitStage as projection on freightUnitServ.FreightUnitStage;

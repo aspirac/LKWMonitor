@@ -14,11 +14,12 @@ module.exports = async (srv) => {
         // handle connections
 
         // case 1. Sales orders
+       
         var s4hanaSales = await cds.connect.to('OP_API_SALES_ORDER_SRV_0001');
         console.log("=====>>>>API SAP >>> AFTER CONNECT SALES ORDER");
         var s4hanaFreightOrder = await cds.connect.to('sap_s4_OP_API_FREIGHTORDER_0001_v1');
         console.log("=====>>>>API SAP >>> AFTER CONNECT FREIGHT ORDER");
-        var s4hanaFreightUnit = await cds.connect.to('sap_s4_OP_API_FREIGHTUNIT_0001_v1');
+        var s4hanaFreightUnit = await cds.connect.to('CE_FREIGHTUNIT_0001');
         console.log("=====>>>>API SAP >>> AFTER CONNECT FREIGHT UNIT");
 
         var s4hanaFreightBooking = await cds.connect.to('CE_FREIGHTBOOKING_0001');
@@ -31,11 +32,14 @@ module.exports = async (srv) => {
         console.log("=====>>>>API SAP >>> AFTER CONNECT BP");
         var s4hanaPlant = await cds.connect.to('sap_s4_CE_PLANT_0001_v1');
         console.log("=====>>>>API SAP >>> AFTER CONNECT PLANT");
+   
+
+        
 
         const objectType = req.target.name;
         var result;
         const { A_SalesOrder, A_SalesOrderItem } = s4hanaSales.entities;
-        const { FreightOrder } = s4hanaFreightOrder.entities;
+        const { FreightOrder, FreightOrderDocumentReference} = s4hanaFreightOrder.entities;
         const { FreightUnit, FreightUnitDocumentReference, FreightUnitEvent, FreightUnitItem, FreightUnitItemDocRef, FreightUnitStage } = s4hanaFreightUnit.entities;
         const { FreightBooking } = s4hanaFreightBooking.entities;
         const { A_InbDeliveryHeader } = s4hanaInboundDelivery.entities;
@@ -47,7 +51,7 @@ module.exports = async (srv) => {
 
         console.log('Object type = ' + objectType);
         if (objectType.endsWith("SalesOrder")) {
-            console.log("=====>>>>SalesOrder >>>");
+   //         console.log("=====>>>>SalesOrder >>>");
             result = await s4hanaSales.run(SELECT.from(A_SalesOrder).where({ OverallSDProcessStatus: { '!=': 'C' } }));
         }
         if (objectType.endsWith("SalesOrderItem")) {
@@ -58,6 +62,11 @@ module.exports = async (srv) => {
             console.log("=====>>>>Freight Order>>>");
             //  result  = await s4hanaFreightOrder.run(SELECT.from(FreightOrder).columns('FreightOrder', 'FreightOrderType', 'TranspOrdConsignee'));
             result = await s4hanaFreightOrder.run(SELECT.from(FreightOrder));
+
+        }
+               else if (objectType.endsWith("FreightOrderDocumentReference")) {
+            console.log("=====>>>>Freight Order DocumentReference>>>");
+            result = await s4hanaFreightOrder.run(SELECT.from(FreightOrderDocumentReference));
 
         }
         else if (objectType.endsWith("FreightUnit")) {
@@ -131,7 +140,18 @@ module.exports = async (srv) => {
         //  console.log("=====>>>>result >>>" + result);
 
         //     return await salesOrderService.run(SELECT.from('API_SALES_ORDER_SRV.A_SalesOrder').limit(10));
+ const cpi = await cds.connect.to('CpiService')
 
+        const endpoint = 'lkw-monitor/sw';
+   //       const response = await cpi.send({
+     //   method: 'GET',
+     //   path: '/http/lkw-monitor/sw',
+    //    data: req.data.payload,
+     //   headers: { 'Content-Type': 'application/json' }
+     // });
+      
+   //  const response = await cpi.tx().get('/http/lkw-monitor/sw');
+     //   console.log("=====>>>>API SAP >>> AFTER CONNECT CPI INTEGRATION " + response);
         return result;
     });
 };

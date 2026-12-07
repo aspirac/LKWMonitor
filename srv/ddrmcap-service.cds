@@ -49,9 +49,11 @@ service DDRMService @(requires: 'authenticated-user') {
                 'processStatusID_ID',
                 'processStatusID.description'
             ], })
-            action callSetStatus20()    returns Result;
-        };
 
+            @Common.IsActionCritical: true
+            action updateSAPDocuments() returns Result;
+
+        }
     // entity Process as projection on db.Process {
     //   *,
 
@@ -65,14 +67,16 @@ service DDRMService @(requires: 'authenticated-user') {
     entity SalesOrder                   as projection on db.SalesOrder;
     entity InboundDelivery              as projection on db.InboundDelivery;
     entity OutboundDelivery             as projection on db.OutboundDelivery;
-    entity OutboundDeliveryItem             as projection on db.OutboundDeliveryItem;
+    entity OutboundDeliveryItem         as projection on db.OutboundDeliveryItem;
     entity FreightOrder                 as projection on db.FreightOrder;
+    entity FreighOrderDocumentReference as projection on db.FreightOrderDocumentReference;
+
     entity FreightBooking               as projection on db.FreightBooking;
 
 
     entity FreightUnit                  as projection on db.FreightUnit;
-    entity FreightUnitDocumentReference as projection on db.FreightFreightUnitDocumentReference;
-    entity FreightUnitEvent             as projection on db.FreightUnitEvent;
+    entity FreightUnitDocumentReference as projection on db.FreightUnitDocumentReference;
+    //   entity FreightUnitEvent             as projection on db.FreightUnitEvent;
     entity FreightUnitItem              as projection on db.FreightUnitItem;
     entity FreightUnitItemDocRef        as projection on db.FreightUnitItemDocRef;
     entity FreightUnitStage             as projection on db.FreightUnitStage;

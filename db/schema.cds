@@ -272,6 +272,9 @@ entity OutboundDelivery {
 entity FreightOrder {
     key DeliveryDocument : String(30);
 }
+entity FreightOrderDocumentReference {
+    key DeliveryDocument : String(30);
+}
 
 entity OutboundDeliveryItem {
     key DeliveryDocument : String(30);
@@ -285,13 +288,13 @@ entity FreightUnit {
     key DeliveryDocument : String(30);
 }
 
-entity FreightFreightUnitDocumentReference {
+entity FreightUnitDocumentReference {
     key DeliveryDocument : String(30);
 }
 
-entity FreightUnitEvent {
-    key DeliveryDocument : String(30);
-}
+//entity FreightUnitEvent {
+  //  key DeliveryDocument : String(30);
+//}
 
 entity FreightUnitItem {
     key DeliveryDocument : String(30);
