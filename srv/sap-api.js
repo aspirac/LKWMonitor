@@ -41,9 +41,9 @@ module.exports = async (srv) => {
         const { A_SalesOrder, A_SalesOrderItem } = s4hanaSales.entities;
         const { FreightOrder, FreightOrderDocumentReference} = s4hanaFreightOrder.entities;
         const { FreightUnit, FreightUnitDocumentReference, FreightUnitEvent, FreightUnitItem, FreightUnitItemDocRef, FreightUnitStage } = s4hanaFreightUnit.entities;
-        const { FreightBooking } = s4hanaFreightBooking.entities;
+        const { FreightBooking,FreightBookingDocRef } = s4hanaFreightBooking.entities;
         const { A_InbDeliveryHeader } = s4hanaInboundDelivery.entities;
-        const { A_OutbDeliveryHeader, A_OutbDeliveryItem } = s4hanaOutboundDelivery.entities;
+        const { A_OutbDeliveryHeader, A_OutbDeliveryItem , A_OutbDeliveryDocFlow} = s4hanaOutboundDelivery.entities;
         const { A_BusinessPartner } = s4hanaBusinessPartner.entities;
         const { A_BusinessPartnerAddress } = s4hanaBusinessPartner.entities;
         const { Plant } = s4hanaPlant.entities;
@@ -109,6 +109,11 @@ module.exports = async (srv) => {
             // 
             result = await s4hanaFreightBooking.run(SELECT.from(FreightBooking));
         }
+           else if (objectType.endsWith("FreightBookingDocRef")) {
+            console.log("=====>>>>Freight Booking >>>");
+            // 
+            result = await s4hanaFreightBooking.run(SELECT.from(FreightBookingDocRef));
+        }
 
 
         else if (objectType.endsWith("InboundDelivery")) {
@@ -122,7 +127,11 @@ module.exports = async (srv) => {
         }
         else if (objectType.endsWith("OutboundDeliveryItem")) {
             console.log("=====>>>>Outbound Delivery Item >>>");
-             result = await s4hanaOutboundDelivery.run(SELECT.from(A_OutbDeliveryItem));
+             result = await s4hanaOutboundDelivery.run(SELECT.from(A_OutbDeliveryItem).where({ReferenceSDDocumentCategory: { '=': 'C' } }));
+        }
+          else if (objectType.endsWith("OutboundDeliveryDocumentFlow")) {
+            console.log("=====>>>>Outbound Delivery DocFlow >>>");
+             result = await s4hanaOutboundDelivery.run(SELECT.from(A_OutbDeliveryDocFlow));
         }
         else if (objectType.endsWith("BusinessPartner")) {
             console.log("=====>>>>BusinessPartner >>>");

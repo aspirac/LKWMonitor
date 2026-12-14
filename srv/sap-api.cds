@@ -33,28 +33,29 @@ service SalesOrderService @(path: '/SalesOrder') {
 
 service FreightOrderService @(path: '/FreightOrder') {
 
-    entity FreightOrder as projection on freightOrderServ.FreightOrder;
-     entity FreightOrderDocumentReference as projection on freightOrderServ.FreightOrderDocumentReference;
+    entity FreightOrder                  as projection on freightOrderServ.FreightOrder;
+    entity FreightOrderDocumentReference as projection on freightOrderServ.FreightOrderDocumentReference;
 
 };
 
 service FreighUnitService @(path: '/FreightUnit') {
 
-    entity FreightUnit as projection on freightUnitServ.FreightUnit;
+    entity FreightUnit                  as projection on freightUnitServ.FreightUnit;
     entity FreightUnitDocumentReference as projection on freightUnitServ.FreightUnitDocumentReference;
-   // entity FreightUnitEvent as projection on freightUnitServ.FreightUnitEvent;
-    entity FreightUnitItem as projection on freightUnitServ.FreightUnitItem;
-    entity FreightUnitItemDocRef as projection on freightUnitServ.FreightUnitItemDocRef;
-    entity FreightUnitStage as projection on freightUnitServ.FreightUnitStage;
-    
+    // entity FreightUnitEvent as projection on freightUnitServ.FreightUnitEvent;
+    entity FreightUnitItem              as projection on freightUnitServ.FreightUnitItem;
+    entity FreightUnitItemDocRef        as projection on freightUnitServ.FreightUnitItemDocRef;
+    entity FreightUnitStage             as projection on freightUnitServ.FreightUnitStage;
+
 
 };
-
 
 
 service FreightBooking @(path: '/FreightBooking') {
 
     entity FreightBooking as projection on freightBooking.FreightBooking;
+    entity FreightBookingDocRef as projection on freightBooking.FreightBookingDocRef;
+
 
 };
 
@@ -67,8 +68,9 @@ service InboundDeliveryService @(path: '/InboundDelivery') {
 
 service OutboundDeliveryService @(path: '/OutboundDelivery') {
 
-    entity OutboundDelivery as projection on outboundDelivery.A_OutbDeliveryHeader;
+    entity OutboundDelivery     as projection on outboundDelivery.A_OutbDeliveryHeader;
     entity OutboundDeliveryItem as projection on outboundDelivery.A_OutbDeliveryItem;
+    entity OutboundDeliveryDocumentFlow as projection on outboundDelivery.A_OutbDeliveryDocFlow;
 
 };
 

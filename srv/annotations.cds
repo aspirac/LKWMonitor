@@ -39,7 +39,8 @@ annotate DDRMService.ProcessStatus with {
 
 
 annotate DDRMService.SAPDocument with {
-    DocNumber                  @title: '{@i18n>docNumber}';
+    DocNumberID  @title: '{@i18n>docNumberID}';
+    DocNumber                  @title: '{@i18n>docNumber}'  @readonly;
     DocType                    @title: '{@i18n>sapDocumentType}'            @readonly;
     Plant                      @title: '{@i18n>Plant}'                      @readonly;
     //   DocTypeDesc @title: '{@i18n>sapDocumentTypeDescription}' @readonly;
@@ -54,7 +55,9 @@ annotate DDRMService.SAPDocument with {
     hierarchyLevel             @title: '{@i18n>sapDocumentHierarchyLevel}'  @readonly;
     parentNodeID               @title: '{@i18n>sapDocumentParentNodeID}'    @readonly;
     drillState                 @title: '{@i18n>sapDocumentDrillState}'      @readonly;
-
+    Sequence                 @title: '{@i18n>sapDocumentSequence}'      @readonly;
+    TopSalesOrder                 @title: '{@i18n>sapDocumentTopSalesOrder}'      @readonly;
+ 
 }
 
 

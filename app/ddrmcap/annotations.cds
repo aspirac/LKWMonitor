@@ -1,8 +1,6 @@
 using DDRMService as service from '../../srv/ddrmcap-service';
 
 
-
-
 annotate service.Process with @(
 
     Aggregation.ApplySupported    : {
@@ -235,7 +233,7 @@ annotate service.Process with @(
                 Label    : '{@i18n>processID}',
 
             },
-             {
+            {
                 $Type: 'UI.DataField',
                 Value: processPlantID_ID
             },
@@ -246,7 +244,6 @@ annotate service.Process with @(
 
             },
 
-         
 
         ],
     },
@@ -662,21 +659,22 @@ annotate service.Process with {
                 $Type            : 'Common.ValueListParameterDisplayOnly',
                 ValueListProperty: 'PlantName',
             },
-          {
+            {
                 $Type            : 'Common.ValueListParameterDisplayOnly',
                 ValueListProperty: 'SalesOrganization',
             },
-          {
+            {
                 $Type            : 'Common.ValueListParameterDisplayOnly',
                 ValueListProperty: 'DistributionChannel',
             },
-          {
+            {
                 $Type            : 'Common.ValueListParameterDisplayOnly',
                 ValueListProperty: 'Division',
             },
         ],
     }
 };
+
 annotate service.ProcessSAPDocumentIn with @(
     Capabilities.UpdateRestrictions: {Updatable: true},
     UI                             : {
@@ -687,89 +685,66 @@ annotate service.ProcessSAPDocumentIn with @(
         },
 
         PresentationVariant: {Visualizations: ['@UI.LineItem'],
-                                                                //      SortOrder     : [{
-                                                                //          $Type     : 'Common.SortOrderType',
-                                                                //         Property  : sapDocumentInID,
-                                                                //          Descending: false
-                                                                //      }]
+                                                              SortOrder     : [
+                {
+                $Type     : 'Common.SortOrderType',
+                Property  : to_SapDocument.Sequence,
+              
+            },
+               {
+                $Type     : 'Common.SortOrderType',
+                Property  : to_SapDocument.TopSalesOrder,
+              
+            }
+            ]
+
                                               },
 
         SelectionFields    : [],
         LineItem           : [
+ 
 
-  //          {
-  //             $Type : 'UI.DataFieldForAction',
-  //              Action: 'DDRMService.updateSAPDocuments',
-  //              Label : '{@i18n>updateSAPDocuments}',
-  //          },
-            // {
-            //                $Type : 'UI.DataFieldForAction',
-            //                Action: 'DDRMService.callSAPSalesOrderIn',
-            //                Label : '{@i18n>callSAPSalesOrder}',
-            //            },
-            //            {
-            //                $Type : 'UI.DataFieldForAction',
-            //                Action: 'DDRMService.callSAPInboundDeliveryIn',
-            //                Label : '{@i18n>callSAPInboundDelivery}',
-            //            },
-            //            {
-            //                $Type : 'UI.DataFieldForAction',
-            //                Action: 'DDRMService.callSAPOutboundDeliveryIn',
-            //                Label : '{@i18n>callSAPOutboundDelivery}',
-            //            },
-            //            {
-            //                $Type : 'UI.DataFieldForAction',
-            //                Action: 'DDRMService.callSAPFreightOrderIn',
-            //                Label : '{@i18n>callSAPFreightOrder}',
-            //            },
-            //            {
-            //                $Type : 'UI.DataFieldForAction',
-            //                Action: 'DDRMService.callSAPFreightBookingIn',
-            //                Label : '{@i18n>callSAPFreightBooking}',
-            //            },
+
             {
                 $Type: 'UI.DataField',
                 Value: sapDocumentInID,
                 Label: '{@i18n>sapDocumentInID}',
             },
+
             {
                 $Type: 'UI.DataField',
-                Value: to_SapDocument_DocNumber,
-                Label: '{@i18n>sapDocumentInNumber}',
+                Value: to_SapDocument_DocNumberID,
+                Label: '{@i18n>sapDocumentOutNumber}',
+            },
+            {
+                $Type: 'UI.DataField',
+                Value: to_SapDocument.parentNodeID,
+                Label: '{@i18n>sapDocumentParentNodeID}',
+            },
+            {
+                $Type: 'UI.DataField',
+                Value: to_SapDocument.TopSalesOrder,
+                Label: '{@i18n>sapDocumentTopSalesOrder}',
             },
 
-           {
+            {
                 $Type: 'UI.DataField',
                 Value: to_SapDocument.DocumentKindCode,
                 Label: '{@i18n>DocumentKindCode}',
             },
-    {
+
+            {
                 $Type: 'UI.DataField',
                 Value: to_SapDocument.DocumentKindDescription,
                 Label: '{@i18n>DocumentKindDescription}',
             },
-      
-           {
+            {
                 $Type: 'UI.DataField',
                 Value: to_SapDocument.DocumentKindDescriptionDE,
                 Label: '{@i18n>DocumentKindDescriptionDE}',
             },
+
             {
-                $Type: 'UI.DataField',
-                Value: to_SapDocument.DocType,
-
-            },
-  //          {
-  //              $Type: 'UI.DataField',
-  //              Value: to_SapDocument.DocTypeDesc,
-
-    //        },
-       //     {
-       //         $Type: 'UI.DataField',
-       //         Value: to_SapDocument.description,
-
-     //       },
-                {
                 $Type: 'UI.DataField',
                 Value: to_SapDocument.LoadingDateTime,
 
@@ -785,17 +760,18 @@ annotate service.ProcessSAPDocumentIn with @(
                 Value: to_SapDocument.CustomerName,
 
             },
-     {
+            {
                 $Type: 'UI.DataField',
                 Value: to_SapDocument.Address,
 
             },
-              {
+
+            {
                 $Type: 'UI.DataField',
                 Value: to_SapDocument.Plant,
 
             },
-
+           
         ]
     }
 );
@@ -819,55 +795,32 @@ annotate service.ProcessSAPDocumentOut with @(
 
 
         ],
-        PresentationVariant: {Visualizations: ['@UI.LineItem'],
-                                                                //      SortOrder     : [{
-                                                                //          $Type     : 'Common.SortOrderType',
-                                                                //         Property  : sapDocumentInID,
-                                                                //          Descending: false
-                                                                //      }]
-                                              },
+        PresentationVariant: {
+            Visualizations: ['@UI.LineItem'],
+            SortOrder     : [
+               
+            
+             {
+                $Type     : 'Common.SortOrderType',
+                Property  : to_SapDocument.Sequence,
+                    Descending: false
+              
+            },
+               {
+                $Type     : 'Common.SortOrderType',
+                Property  : to_SapDocument.TopSalesOrder,
+            
+              
+            },
+            ]
+        },
+
 
         SelectionFields    : [],
 
 
         LineItem           : [
- //           {
 
-              // $Type  : 'UI.DataFieldForAction',
-             //   Action : 'DDRMService.updateSAPDocuments',
-            //    Label  : '{@i18n>updateSAPDocuments}',
-   //         //    visible: false,
-           // },
-            //        {
-            //            $Type : 'UI.DataFieldForAction',
-            //            Action: 'DDRMService.callSAPSalesOrderOut',
-            //            Label : '{@i18n>callSAPSalesOrder}',
-            //             visible:false,
-            //        },
-            //        {
-            //            $Type : 'UI.DataFieldForAction',
-            //            Action: 'DDRMService.callSAPInboundDeliveryOut',
-            //            Label : '{@i18n>callSAPInboundDelivery}',
-            //            visible:false,
-            //        },
-            //        {
-            //            $Type : 'UI.DataFieldForAction',
-            //            Action: 'DDRMService.callSAPOutboundDeliveryOut',
-            //            Label : '{@i18n>callSAPOutboundDelivery}',
-            //             visible:false,
-            //        },
-            //        {
-            //            $Type : 'UI.DataFieldForAction',
-            //            Action: 'DDRMService.callSAPFreightOrderOut',
-            //            Label : '{@i18n>callSAPFreightOrder}',
-            //             visible:false,
-            //        },
-            //        {
-            //            $Type : 'UI.DataFieldForAction',
-            //            Action: 'DDRMService.callSAPFreightBookingOut',
-            //            Label : '{@i18n>callSAPFreightBooking}',
-            //             visible:false,
-            //        },
 
             {
                 $Type: 'UI.DataField',
@@ -877,39 +830,37 @@ annotate service.ProcessSAPDocumentOut with @(
 
             {
                 $Type: 'UI.DataField',
-                Value: to_SapDocument_DocNumber,
+                Value: to_SapDocument_DocNumberID,
                 Label: '{@i18n>sapDocumentOutNumber}',
             },
             {
                 $Type: 'UI.DataField',
-                Value: to_SapDocument.DocType,
-
+                Value: to_SapDocument.parentNodeID,
+                Label: '{@i18n>sapDocumentParentNodeID}',
             },
-    //        {
-    //            $Type: 'UI.DataField',
-    //            Value: to_SapDocument.DocTypeDesc,
+            {
+                $Type: 'UI.DataField',
+                Value: to_SapDocument.TopSalesOrder,
+                Label: '{@i18n>sapDocumentTopSalesOrder}',
+            },
 
-//            },
-                      {
+            {
                 $Type: 'UI.DataField',
                 Value: to_SapDocument.DocumentKindCode,
                 Label: '{@i18n>DocumentKindCode}',
             },
-           {
+
+            {
                 $Type: 'UI.DataField',
                 Value: to_SapDocument.DocumentKindDescription,
                 Label: '{@i18n>DocumentKindDescription}',
             },
-           {
+            {
                 $Type: 'UI.DataField',
                 Value: to_SapDocument.DocumentKindDescriptionDE,
                 Label: '{@i18n>DocumentKindDescriptionDE}',
             },
-     //       {
-     //           $Type: 'UI.DataField',
-     //           Value: to_SapDocument.description,
 
-     //       },
             {
                 $Type: 'UI.DataField',
                 Value: to_SapDocument.LoadingDateTime,
@@ -926,13 +877,13 @@ annotate service.ProcessSAPDocumentOut with @(
                 Value: to_SapDocument.CustomerName,
 
             },
-     {
+            {
                 $Type: 'UI.DataField',
                 Value: to_SapDocument.Address,
 
             },
 
- {
+            {
                 $Type: 'UI.DataField',
                 Value: to_SapDocument.Plant,
 
@@ -940,8 +891,6 @@ annotate service.ProcessSAPDocumentOut with @(
         ]
     }
 );
-
-
 
 
 annotate service.Process with {
@@ -966,7 +915,7 @@ annotate service.ProcessSAPDocumentIn with {
     to_SapDocument @Common.ValueList: {
         $Type         : 'Common.ValueListType',
         CollectionPath: 'SAPDocument',
-        FetchValues    :1,
+        FetchValues   : 1,
         Parameters    : [
             {
                 $Type            : 'Common.ValueListParameterInOut',
@@ -977,28 +926,28 @@ annotate service.ProcessSAPDocumentIn with {
                 $Type            : 'Common.ValueListParameterDisplayOnly',
                 ValueListProperty: 'DocType',
             },
-   //         {
-   //             $Type            : 'Common.ValueListParameterDisplayOnly',
-   //             ValueListProperty: 'DocTypeDesc',
-   //         },
-           {
+            //         {
+            //             $Type            : 'Common.ValueListParameterDisplayOnly',
+            //             ValueListProperty: 'DocTypeDesc',
+            //         },
+            {
                 $Type            : 'Common.ValueListParameterDisplayOnly',
                 ValueListProperty: 'DocumentKindCode',
             },
-           {
+            {
                 $Type            : 'Common.ValueListParameterDisplayOnly',
                 ValueListProperty: 'DocumentKindDescriptionDE',
             },
-           {
+            {
                 $Type            : 'Common.ValueListParameterDisplayOnly',
                 ValueListProperty: 'DocumentKindDescription',
             },
 
-    //        {
-    //            $Type            : 'Common.ValueListParameterDisplayOnly',
-    //            ValueListProperty: 'description',
-    //        },
-       {
+            //        {
+            //            $Type            : 'Common.ValueListParameterDisplayOnly',
+            //            ValueListProperty: 'description',
+            //        },
+            {
                 $Type            : 'Common.ValueListParameterDisplayOnly',
                 ValueListProperty: 'LoadingDateTime',
             },
@@ -1010,11 +959,11 @@ annotate service.ProcessSAPDocumentIn with {
                 $Type            : 'Common.ValueListParameterDisplayOnly',
                 ValueListProperty: 'CustomerName',
             },
-  {
+            {
                 $Type            : 'Common.ValueListParameterDisplayOnly',
                 ValueListProperty: 'Address',
             },
-     {
+            {
                 $Type            : 'Common.ValueListParameterDisplayOnly',
                 ValueListProperty: 'Plant',
             },
@@ -1023,17 +972,17 @@ annotate service.ProcessSAPDocumentIn with {
 };
 
 annotate service.SAPDocument {
-  DocNumber @Sisn.hierarchy.node.for;
-  hierarchyLevel @Sisn.hierarchy.level.for;
-  parentNodeID @Sisn.hierarchy.parent.node.for;
-  drillState @Sisn.hierarchy.drill.state.for;
+    DocNumber      @Sisn.hierarchy.node.for;
+    hierarchyLevel @Sisn.hierarchy.level.for;
+    parentNodeID   @Sisn.hierarchy.parent.node.for;
+    drillState     @Sisn.hierarchy.drill.state.for;
 }
 
 annotate service.ProcessSAPDocumentOut with {
     to_SapDocument @Common.ValueList: {
         $Type         : 'Common.ValueListType',
         CollectionPath: 'SAPDocument',
-        FetchValues    : 1,
+        FetchValues   : 1,
         Parameters    : [
             {
                 $Type            : 'Common.ValueListParameterInOut',
@@ -1044,27 +993,27 @@ annotate service.ProcessSAPDocumentOut with {
                 $Type            : 'Common.ValueListParameterDisplayOnly',
                 ValueListProperty: 'DocType',
             },
-   //         {
-   //             $Type            : 'Common.ValueListParameterDisplayOnly',
-   //             ValueListProperty: 'DocTypeDesc',
-   //         },
-              {
+            //         {
+            //             $Type            : 'Common.ValueListParameterDisplayOnly',
+            //             ValueListProperty: 'DocTypeDesc',
+            //         },
+            {
                 $Type            : 'Common.ValueListParameterDisplayOnly',
                 ValueListProperty: 'DocumentKindCode',
             },
-           {
+            {
                 $Type            : 'Common.ValueListParameterDisplayOnly',
                 ValueListProperty: 'DocumentKindDescriptionDE',
             },
-           {
+            {
                 $Type            : 'Common.ValueListParameterDisplayOnly',
                 ValueListProperty: 'DocumentKindDescription',
             },
-//            {
-//                $Type            : 'Common.ValueListParameterDisplayOnly',
-//                ValueListProperty: 'description',
-//            },
- {
+            //            {
+            //                $Type            : 'Common.ValueListParameterDisplayOnly',
+            //                ValueListProperty: 'description',
+            //            },
+            {
                 $Type            : 'Common.ValueListParameterDisplayOnly',
                 ValueListProperty: 'LoadingDateTime',
             },
@@ -1076,7 +1025,7 @@ annotate service.ProcessSAPDocumentOut with {
                 $Type            : 'Common.ValueListParameterDisplayOnly',
                 ValueListProperty: 'CustomerName',
             },
-{
+            {
                 $Type            : 'Common.ValueListParameterDisplayOnly',
                 ValueListProperty: 'Address',
             },
@@ -1087,6 +1036,3 @@ annotate service.ProcessSAPDocumentOut with {
         ],
     }
 };
-
-
-

@@ -184,6 +184,57 @@
             }
           }
         },
+        "SAPDocumentList": {
+          "type": "Component",
+          "id": "SAPDocumentList",
+          "name": "sap.fe.templates.SapDocumentPage",
+          "options": {
+            "settings": {
+              "controlConfiguration": {
+                "@com.sap.vocabularies.UI.v1.LineItem": {
+                  "tableSettings": {
+                    "hierarchyQualifier": "SAPDocumentHierarchy",
+                    "type": "TreeTable"
+                  }
+                }
+              }
+            }
+          }
+        },
+        " ProcessSAPDocumentInList": {
+          "type": "Component",
+          "id": "ProcessSAPDocumentInList",
+          "name": "sap.fe.templates.ProcessSAPDocumentInListPage",
+          "options": {
+            "settings": {
+              "controlConfiguration": {
+                "@com.sap.vocabularies.UI.v1.LineItem": {
+                  "tableSettings": {
+                    "hierarchyQualifier": "ProcessSAPDocumentInHierarchy",
+                    "type": "TreeTable"
+                  }
+                }
+              }
+            }
+          }
+        },
+          " ProcessSAPDocumentOutList": {
+          "type": "Component",
+          "id": "ProcessSAPDocumentOutList",
+          "name": "sap.fe.templates.ProcessSAPDocumentOutListPage",
+          "options": {
+            "settings": {
+              "controlConfiguration": {
+                "@com.sap.vocabularies.UI.v1.LineItem": {
+                  "tableSettings": {
+                    "hierarchyQualifier": "ProcessSAPDocumentOutHierarchy",
+                    "type": "TreeTable"
+                  }
+                }
+              }
+            }
+          }
+        },
         "InsolvencyMeasuresObjectPage": {
           "type": "Component",
           "id": "InsolvencyMeasuresObjectObjectPage",

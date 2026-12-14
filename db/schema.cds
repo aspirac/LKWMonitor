@@ -122,8 +122,9 @@ entity SAPDocumentKindType : managed {
 
 entity SAPDocument : managed {
         //    key MANDT: String(5);
-    key DocNumber                 : String(30);
-   // key     DocCnt : Integer;
+    key DocNumberID               : String(30);
+        DocNumber                 : String(30);
+        // key     DocCnt : Integer;
         DocType                   : String(5);
         Plant                     : String(4);
         DocumentKindCode          : String(30);
@@ -135,8 +136,13 @@ entity SAPDocument : managed {
         LoadingDateTime           : DateTime;
         Address                   : String(200);
         hierarchyLevel            : Integer;
-        parentNodeID              : String(20);
-        drillState                : String;
+        parentNodeID              : String(30);
+       
+        Sequence  : String(30);
+        TopSalesOrder : String(30);
+        
+    //    parent : Association to many SAPDocument  on parentNodeID = DocNumberID;
+        drillState                : String ;
         ProcessSapDocumentIn      : Association to many ProcessSAPDocumentIn
                                         on ProcessSapDocumentIn.to_SapDocument = $self;
         ProcessSapDocumentOut     : Association to many ProcessSAPDocumentOut
@@ -272,6 +278,7 @@ entity OutboundDelivery {
 entity FreightOrder {
     key DeliveryDocument : String(30);
 }
+
 entity FreightOrderDocumentReference {
     key DeliveryDocument : String(30);
 }
@@ -280,7 +287,14 @@ entity OutboundDeliveryItem {
     key DeliveryDocument : String(30);
 }
 
+entity OutboundDeliveryDocumentFlow {
+    key DeliveryDocument : String(30);
+}
+
 entity FreightBooking {
+    key DeliveryDocument : String(30);
+}
+entity FreightBookingDocRef {
     key DeliveryDocument : String(30);
 }
 
@@ -293,7 +307,7 @@ entity FreightUnitDocumentReference {
 }
 
 //entity FreightUnitEvent {
-  //  key DeliveryDocument : String(30);
+//  key DeliveryDocument : String(30);
 //}
 
 entity FreightUnitItem {

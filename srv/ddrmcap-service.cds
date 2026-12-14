@@ -72,6 +72,7 @@ service DDRMService @(requires: 'authenticated-user') {
     entity FreighOrderDocumentReference as projection on db.FreightOrderDocumentReference;
 
     entity FreightBooking               as projection on db.FreightBooking;
+    entity FreightBookingDocRef               as projection on db.FreightBookingDocRef;
 
 
     entity FreightUnit                  as projection on db.FreightUnit;
