@@ -14,7 +14,7 @@ entity Process : managed {
         LKW_Kennzeichen          : String(20);
         Trailer_Kennzeichen      : String(20);
         Fahrername               : String(20);
-        Frachtfuehrername        : String(20);
+        Frachtfuehrername        : String(40);
         Containernummer_1        : String(20);
         Siegelnummer             : String(20);
         Bemerkung_1              : LargeString;
@@ -140,6 +140,7 @@ entity SAPDocument : managed {
        
         Sequence  : String(30);
         TopSalesOrder : String(30);
+        SortingKey1:String(30);
         
     //    parent : Association to many SAPDocument  on parentNodeID = DocNumberID;
         drillState                : String ;

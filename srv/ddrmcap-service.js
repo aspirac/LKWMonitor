@@ -1,6 +1,7 @@
 const cds = require('@sap/cds');
-const { redacted } = require('@sap/cds/lib/utils/cds-utils');
+const { redacted, results } = require('@sap/cds/lib/utils/cds-utils');
 const { cloudSdk } = require('@sap-cloud-sdk/connectivity');
+const { XMLBuilder, XMLParser } = require('fast-xml-parser');
 
 //import { registerDestination } from '@sap-cloud-sdk/connectivity';
 const { Readable, PassThrough } = require("stream");
@@ -790,7 +791,9 @@ class DDRMService extends cds.ApplicationService {
         var newSAPDocument;
         var newSAPDocumentEntries = [];
         // parse the documents
-        var q1 = await this._getDocucumentKindDesc('FREIGHTBK');
+        var q1; // = await this._getDocucumentKindDesc('FREIGHTBK'); 
+        var See = await this._getDocucumentKindDesc('ZFBS');
+        var Luft = await this._getDocucumentKindDesc('ZFBL');
         var BPName = ' ';
         var addr;
         var addresse;
@@ -830,8 +833,14 @@ class DDRMService extends cds.ApplicationService {
                 console.log(' After Found ' + so.DocNumber + ' ' + so.DocNumberID + ' Skey ' + so.TopSalesOrder);
               }
             }
- if (TopSalesOrder != parent) {
-            newSAPDocument = {
+            if (TopSalesOrder != parent) {
+             
+              if (item.TransportationOrderType == 'ZFBS')
+                q1 = See;
+              else
+                q1 = Luft;
+
+                  newSAPDocument = {
               DocNumberID: ID,
               DocNumber: item.TransportationOrder,
               DocType: item.TransportationOrderType,
@@ -849,8 +858,9 @@ class DDRMService extends cds.ApplicationService {
               TopSalesOrder: TopSalesOrder
 
             };
-            newSAPDocumentEntries.push(newSAPDocument);
-          }
+              
+              newSAPDocumentEntries.push(newSAPDocument);
+            }
           }
         };
 
@@ -1444,7 +1454,7 @@ class DDRMService extends cds.ApplicationService {
         res = await this._performUpsertSAPFreightOrders(req, SAPFreightOrders, addresses, SAPDocuments, SAPFreightOrderDocumentReference, SAPSalesOrders, SAPOutboundToSalesOrders);
         SAPFreightBookingDocRef = await this._getSAPFreightBookingDocRef(req);
         SAPFreightBookings = await this._getSAPFreightBooking(req);
-        
+
         res = await this._performUpsertSAPFreightBookings(req, SAPFreightBookings, addresses, SAPDocuments, SAPFreightBookingDocRef, SAPOutboundToSalesOrders);
 
 
@@ -1557,6 +1567,9 @@ class DDRMService extends cds.ApplicationService {
         const lv_LicencePlate = q1[0].LKW_Kennzeichen;
         const lv_DriverName = q1[0].Fahrername;
 
+        const lv_Frachtfuehrername = q1[0].Frachtfuehrername;
+        const lv_Containernummer_1  = q1[0].Containernummer_1 ;
+
 
         if (!lv_LicencePlate || !lv_DriverName) {
           //   messageString = this._getMessage(req, 'INTERFACE_NO_PARAMETERS');
@@ -1566,7 +1579,7 @@ class DDRMService extends cds.ApplicationService {
 
         lv_url_scale = this._getOdataUrl("WaageInfo");
         console.log("CALLING API");
-        let result_scale = await this._callAPI(lv_url_scale, lv_LicencePlate, lv_DriverName);
+        let result_scale = await this._callAPI(lv_url_scale, lv_LicencePlate, lv_DriverName, req);
         console.log("=====>>>>WEIGH1 : >>> " + lv_weigh1 + " WEIGH2 : >>> " + lv_weigh2);
         if (lv_weigh1 && lv_weigh2) {
           messageString = this._getMessage(req, 'WEIGHING_IS_COMPLETED');
@@ -1598,7 +1611,7 @@ class DDRMService extends cds.ApplicationService {
       } catch (error) {
         // Handle errors during API call<
         console.error(error.message);
-        this._errorMessage(error.message, req, "updateProcessData");
+        this._errorMessage(error.message + ' ' + result_scale, req, "updateProcessDataScale");
         return (error.message);
 
       }
@@ -1634,7 +1647,7 @@ class DDRMService extends cds.ApplicationService {
           }
           const lv_LicencePlate = q1[0].LKW_Kennzeichen;
           const lv_DriverName = q1[0].Fahrername;
-          let result_fse = await this._callAPI(lv_url_fse, lv_LicencePlate, lv_DriverName);
+          let result_fse = await this._callAPI(lv_url_fse, lv_LicencePlate, lv_DriverName, req);
           lv_url_fse = this._getOdataUrl("FSEInfo");
           this._performUpdateFSE(req, result_fse);
           messageString = this._getMessage(req, 'INTERFACE_CALLED_FSE');
@@ -1864,7 +1877,7 @@ class DDRMService extends cds.ApplicationService {
         console.log("=====>>>>DATA>>>" + lv_LicencePlate + ">>>" + lv_DriverName);
         let lv_url = this._getOdataUrl("WaageInfo");
         console.log("=====>>>>URL>>>" + lv_url);
-        let result = await this._callAPI(lv_url, lv_LicencePlate, lv_DriverName);
+        let result = await this._callAPI(lv_url, lv_LicencePlate, lv_DriverName, req);
         console.log(result);
         const apiURL = oURL + '(LKW_Kennzeichen = \'' + oLicencePlate + '\', Fahrername = \'' + oDriverName + '\' )';
         console.log("=====>>>>API URL>>>" + apiURL);
@@ -1941,43 +1954,71 @@ class DDRMService extends cds.ApplicationService {
 
 
 
-    this._callAPI = async function (oURL, oLicencePlate, oDriverName) {
+    this._callAPI = async function (oURL, oLicencePlate, oDriverName, req) {
       try {
+
+
         const apiKey = 'DEMO_KEY';
         const startDate = '2025-06-01';
         const endDate = '2025-06-08';
         debugger;
 
-
-        // Build NASA API U
-        //    const nasaURL = `https://api.nasa.gov/neo/rest/v1/feed?start_date=${startDate}&end_date=${endDate}&api_key=${apiKey}`;
-        const nasaURL = 'https://integration-dev-1lmrur7w.it-cpi033-rt.cfapps.eu10-005.hana.ondemand.com/http/lkw-monitor/sw';
-        console.log("CALLING " + nasaURL)
-        const response = await axios.get(nasaURL);
-        //   console.log(response);
-        const nearEarthObjects = response.data.near_earth_objects;
-        const results = [];
+        // connect to the rest data service
+        const externalApi = await cds.connect.to('CpiService')
+        const endpoint = '/http/lkw-monitor/sw';
+        const builder = new XMLBuilder({ ignoreAttributes: false });
+        var ctournr = ' TOUR-2026-001';
+        var cclient = '1000';
+        var cladingid = 'SEND-123456';
+        var cnumberplate = oLicencePlate;
+        var ccardriver = oDriverName;
+        var ccarname = 'Beispiel Logistik GmbH';
+        var cshipcont1 = '';
+        var cshipcont2 = 'CONT-002';
+        var cnetwg = '24500';
+        var ctype = '24500';
+        const xmlPayload = builder.build({
+          TransportShipment: {
+            cclient: cclient,
+            ctournr: ctournr,
+            cladingid: cladingid,
+            cnumberplate: cnumberplate,
+            ccardriver: ccardriver,
+            ccarname: ccarname,
+            cshipcont1: cshipcont1,
+            cshipcont2: cshipcont2,
+            cnetwg: cnetwg,
+            ctype: ctype
+          }
+        });
+        // 2. Send POST request with XML headers
+        const response = await externalApi.send({
+          method: 'POST',
+          path: endpoint,
+          data: xmlPayload,
+          headers: {
+            'Content-Type': 'application/xml',
+            'Accept': 'application/xml'
+          }
+        });
+        console.log('WAAGE API response ' + response);
+        //      const waageURL = 'https:gration-dev-1lmrur7w.it-cpi033-rt.cfapps.eu10-005.hana.ondemand.com/http/lkw-monitor/sw';
+        //      console.log("CALLING " + waageURL)
+        //     const response = await axios.get(waageURL);
+        //     const results = [];
 
         // Extract and format NEO data from response
-        for (const date in nearEarthObjects) {
-          for (const neo of nearEarthObjects[date]) {
-            console.log(neo.id + " " + neo.name);
-            results.push({
-              id: neo.id,
-              name: neo.name,
-              is_potentially_hazardous_asteroid: neo.is_potentially_hazardous_asteroid,
-              nasa_jpl_url: neo.nasa_jpl_url,
-              kilometers_per_hour: neo.close_approach_data[0]?.relative_velocity?.kilometers_per_hour || 'N/A'
-            });
-          }
-        }
 
-        return results;
+
+        return response;
 
       } catch (error) {
         // Handle errors during API call
         console.error(error.message);
-        req.error(500, 'An error occurred while fetching data from the NASA API.');
+        return null;
+        //    return (error.message + ('Waage API'));
+        //   this._errorMessage(error.message, "callWaage API");
+        req.error(500, 'An error occurred while fetching data from the Waage API.');
       }
 
     }
@@ -2037,7 +2078,7 @@ class DDRMService extends cds.ApplicationService {
         //     WaageScheinTime: Time;
         WaageScheinBruto: Decimal;
         WaageScheinNetto: Decimal;
-        WaageScheinTara: Decimal;
+        WaageScheinTara: Decimal;//inte
         FSEAlternativeMenge: Decimal;
         FSETrockenGehalt: Decimal;
         FSEAGewicht: Decimal;

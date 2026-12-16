@@ -39,8 +39,8 @@ annotate DDRMService.ProcessStatus with {
 
 
 annotate DDRMService.SAPDocument with {
-    DocNumberID  @title: '{@i18n>docNumberID}';
-    DocNumber                  @title: '{@i18n>docNumber}'  @readonly;
+    DocNumberID                @title: '{@i18n>docNumberID}';
+    DocNumber                  @title: '{@i18n>docNumber}'                  @readonly;
     DocType                    @title: '{@i18n>sapDocumentType}'            @readonly;
     Plant                      @title: '{@i18n>Plant}'                      @readonly;
     //   DocTypeDesc @title: '{@i18n>sapDocumentTypeDescription}' @readonly;
@@ -55,9 +55,11 @@ annotate DDRMService.SAPDocument with {
     hierarchyLevel             @title: '{@i18n>sapDocumentHierarchyLevel}'  @readonly;
     parentNodeID               @title: '{@i18n>sapDocumentParentNodeID}'    @readonly;
     drillState                 @title: '{@i18n>sapDocumentDrillState}'      @readonly;
-    Sequence                 @title: '{@i18n>sapDocumentSequence}'      @readonly;
-    TopSalesOrder                 @title: '{@i18n>sapDocumentTopSalesOrder}'      @readonly;
- 
+    Sequence                   @title: '{@i18n>sapDocumentSequence}'        @readonly;
+    TopSalesOrder              @title: '{@i18n>sapDocumentTopSalesOrder}'   @readonly;
+    SortingKey1                @title: '{@i18n>sapDocumentSortingKey1}'     @readonly;
+
+
 }
 
 
@@ -82,13 +84,13 @@ annotate DDRMService.Process with {
     WaageScheinNetto    @title: '{@i18n>WaageScheinNetto}';
     WaageScheinTara     @title: '{@i18n>WaageScheinTara}';
 
-    WaageNummer2        @title: '{@i18n>WaageNummer}';
-    WaageScheinNr2      @title: '{@i18n>WaageScheinNr}';
-    WaageScheinDate2    @title: '{@i18n>WaageScheinDate}';
+    WaageNummer2        @title: '{@i18n>WaageNummer2}';
+    WaageScheinNr2      @title: '{@i18n>WaageScheinNr2}';
+    WaageScheinDate2    @title: '{@i18n>WaageScheinDate2}';
     //  WaageScheinTime @title: '{@i18n>WaageScheinTime}';
-    WaageScheinBruto2   @title: '{@i18n>WaageScheinBruto}';
-    WaageScheinNetto2   @title: '{@i18n>WaageScheinNetto}';
-    WaageScheinTara2    @title: '{@i18n>WaageScheinTara}';
+    WaageScheinBruto2   @title: '{@i18n>WaageScheinBruto2}';
+    WaageScheinNetto2   @title: '{@i18n>WaageScheinNetto2}';
+    WaageScheinTara2    @title: '{@i18n>WaageScheinTara2}';
     FSEDate             @title: '{@i18n>FSEDate}';
     FSEAlternativeMenge @title: '{@i18n>FSEAlternativeMenge}';
     FSETrockenGehalt    @title: '{@i18n>FSETrockenGehalt}';

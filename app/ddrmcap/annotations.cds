@@ -308,36 +308,49 @@ annotate service.Process with @(
     UI.FieldGroup #WaageGroup     : {
         $Type: 'UI.FieldGroupType',
         Data : [
+
+            {
+                $Type: 'UI.DataField',
+                Value: WaageScheinNr,
+            },
+            
             {
                 $Type: 'UI.DataField',
                 Value: WaageNummer,
             },
             {
                 $Type: 'UI.DataField',
-                Value: WaageScheinNr,
-            },
-            {
-                $Type: 'UI.DataField',
                 Value: WaageScheinDate,
             },
-            //         {
-            //               $Type: 'UI.DataField',
-            //              Value: WaageScheinTime ,
-            //               visible: false,
-            //           },
+            
             {
                 $Type: 'UI.DataField',
-                Value: WaageScheinBruto,
+                Value: WaageNummer2,
             },
             {
                 $Type: 'UI.DataField',
-                Value: WaageScheinNetto,
+                Value: WaageScheinDate2,
             },
 
             {
                 $Type: 'UI.DataField',
-                Value: WaageScheinTara,
+                Value: WaageScheinNetto,
             },
+            {
+                $Type: 'UI.DataField',
+                Value: WaageScheinNetto2,
+            },
+        /*
+        {
+            $Type: 'UI.DataField',
+            Value: WaageScheinNetto,
+        },
+
+        {
+            $Type: 'UI.DataField',
+            Value: WaageScheinTara,
+        },
+        */
 
         ],
     },
@@ -509,10 +522,11 @@ annotate service.Process with @(
             Target: '@UI.FieldGroup#WaageGroup',
         },
         {
-            $Type : 'UI.ReferenceFacet',
-            ID    : 'WaageInfo2',
-            Label : '{@i18n>waageFacet2}',
-            Target: '@UI.FieldGroup#WaageGroup2',
+            $Type        : 'UI.ReferenceFacet',
+            ID           : 'WaageInfo2',
+            Label        : '{@i18n>waageFacet2}',
+            Target       : '@UI.FieldGroup#WaageGroup2',
+            ![@UI.Hidden]: true
         },
         {
             $Type        : 'UI.ReferenceFacet',
@@ -582,7 +596,6 @@ annotate service.ProcessAttachments with @(
                                                                 //          Descending: false
                                                                 //      }]
                                               },
-
         SelectionFields    : [],
         LineItem           : [
 
@@ -684,25 +697,26 @@ annotate service.ProcessSAPDocumentIn with @(
             TypeNamePlural: '{i18n>SapDocumentIn}'
         },
 
-        PresentationVariant: {Visualizations: ['@UI.LineItem'],
-                                                              SortOrder     : [
+        PresentationVariant: {
+            Visualizations: ['@UI.LineItem'],
+            SortOrder     : [
                 {
-                $Type     : 'Common.SortOrderType',
-                Property  : to_SapDocument.Sequence,
-              
-            },
-               {
-                $Type     : 'Common.SortOrderType',
-                Property  : to_SapDocument.TopSalesOrder,
-              
-            }
+                    $Type   : 'Common.SortOrderType',
+                    Property: to_SapDocument.TopSalesOrder,
+
+                },
+                {
+                    $Type   : 'Common.SortOrderType',
+                    Property: to_SapDocument.Sequence,
+
+                },
+
             ]
 
-                                              },
+        },
 
         SelectionFields    : [],
         LineItem           : [
- 
 
 
             {
@@ -727,21 +741,21 @@ annotate service.ProcessSAPDocumentIn with @(
                 Label: '{@i18n>sapDocumentTopSalesOrder}',
             },
 
-            {
-                $Type: 'UI.DataField',
-                Value: to_SapDocument.DocumentKindCode,
-                Label: '{@i18n>DocumentKindCode}',
-            },
+            //       {
+            //           $Type: 'UI.DataField',
+            //           Value: to_SapDocument.DocumentKindCode,
+            //           Label: '{@i18n>DocumentKindCode}',
+            //       },
 
-            {
-                $Type: 'UI.DataField',
-                Value: to_SapDocument.DocumentKindDescription,
-                Label: '{@i18n>DocumentKindDescription}',
-            },
             {
                 $Type: 'UI.DataField',
                 Value: to_SapDocument.DocumentKindDescriptionDE,
                 Label: '{@i18n>DocumentKindDescriptionDE}',
+            },
+            {
+                $Type: 'UI.DataField',
+                Value: to_SapDocument.DocumentKindDescription,
+                Label: '{@i18n>DocumentKindDescription}',
             },
 
             {
@@ -771,7 +785,7 @@ annotate service.ProcessSAPDocumentIn with @(
                 Value: to_SapDocument.Plant,
 
             },
-           
+
         ]
     }
 );
@@ -798,21 +812,21 @@ annotate service.ProcessSAPDocumentOut with @(
         PresentationVariant: {
             Visualizations: ['@UI.LineItem'],
             SortOrder     : [
-               
-            
-             {
-                $Type     : 'Common.SortOrderType',
-                Property  : to_SapDocument.Sequence,
-                    Descending: false
-              
-            },
-               {
-                $Type     : 'Common.SortOrderType',
-                Property  : to_SapDocument.TopSalesOrder,
-            
-              
-            },
+
+                {
+                    $Type   : 'Common.SortOrderType',
+                    Property: to_SapDocument.TopSalesOrder,
+                },
+                {
+                    $Type    : 'Common.SortOrderType',
+                    Property : to_SapDocument.Sequence,
+                    Ascending: true
+                //      Descending: true
+
+                },
+
             ]
+
         },
 
 
@@ -843,22 +857,27 @@ annotate service.ProcessSAPDocumentOut with @(
                 Value: to_SapDocument.TopSalesOrder,
                 Label: '{@i18n>sapDocumentTopSalesOrder}',
             },
+            //       {
 
-            {
-                $Type: 'UI.DataField',
-                Value: to_SapDocument.DocumentKindCode,
-                Label: '{@i18n>DocumentKindCode}',
-            },
+            //          $Type: 'UI.DataField',
+            //          Value: to_SapDocument.TopSalesOrder,
+            //         Label: '{@i18n>sapDocumentTopSalesOrder}',
+            //     },
+            //   {
+            //      $Type: 'UI.DataField',
+            //      Value: to_SapDocument.Sequence,
+            //      Label: '{@i18n>sapDocumentSequence}',
+            //   },
 
-            {
-                $Type: 'UI.DataField',
-                Value: to_SapDocument.DocumentKindDescription,
-                Label: '{@i18n>DocumentKindDescription}',
-            },
             {
                 $Type: 'UI.DataField',
                 Value: to_SapDocument.DocumentKindDescriptionDE,
                 Label: '{@i18n>DocumentKindDescriptionDE}',
+            },
+            {
+                $Type: 'UI.DataField',
+                Value: to_SapDocument.DocumentKindDescription,
+                Label: '{@i18n>DocumentKindDescription}',
             },
 
             {
@@ -897,6 +916,7 @@ annotate service.Process with {
     processStatusID @Common.ValueList: {
         $Type         : 'Common.ValueListType',
         CollectionPath: 'ProcessStatus',
+
         Parameters    : [
             {
                 $Type            : 'Common.ValueListParameterInOut',
@@ -916,6 +936,20 @@ annotate service.ProcessSAPDocumentIn with {
         $Type         : 'Common.ValueListType',
         CollectionPath: 'SAPDocument',
         FetchValues   : 1,
+        SortOrder     : [
+            {
+                $Type   : 'Common.SortOrderType',
+                Property: to_SapDocument.TopSalesOrder,
+
+            },
+            {
+                $Type   : 'Common.SortOrderType',
+                Property: to_SapDocument.Sequence,
+
+            },
+
+        ],
+
         Parameters    : [
             {
                 $Type            : 'Common.ValueListParameterInOut',
@@ -926,13 +960,18 @@ annotate service.ProcessSAPDocumentIn with {
                 $Type            : 'Common.ValueListParameterDisplayOnly',
                 ValueListProperty: 'DocType',
             },
-            //         {
-            //             $Type            : 'Common.ValueListParameterDisplayOnly',
-            //             ValueListProperty: 'DocTypeDesc',
-            //         },
+
             {
                 $Type            : 'Common.ValueListParameterDisplayOnly',
                 ValueListProperty: 'DocumentKindCode',
+            },
+            {
+                $Type            : 'Common.ValueListParameterDisplayOnly',
+                ValueListProperty: 'parentNodeID',
+            },
+            {
+                $Type            : 'Common.ValueListParameterDisplayOnly',
+                ValueListProperty: 'TopSalesOrder',
             },
             {
                 $Type            : 'Common.ValueListParameterDisplayOnly',
@@ -943,10 +982,7 @@ annotate service.ProcessSAPDocumentIn with {
                 ValueListProperty: 'DocumentKindDescription',
             },
 
-            //        {
-            //            $Type            : 'Common.ValueListParameterDisplayOnly',
-            //            ValueListProperty: 'description',
-            //        },
+
             {
                 $Type            : 'Common.ValueListParameterDisplayOnly',
                 ValueListProperty: 'LoadingDateTime',
@@ -993,10 +1029,15 @@ annotate service.ProcessSAPDocumentOut with {
                 $Type            : 'Common.ValueListParameterDisplayOnly',
                 ValueListProperty: 'DocType',
             },
-            //         {
-            //             $Type            : 'Common.ValueListParameterDisplayOnly',
-            //             ValueListProperty: 'DocTypeDesc',
-            //         },
+
+            {
+                $Type            : 'Common.ValueListParameterDisplayOnly',
+                ValueListProperty: 'parentNodeID',
+            },
+            {
+                $Type            : 'Common.ValueListParameterDisplayOnly',
+                ValueListProperty: 'TopSalesOrder',
+            },
             {
                 $Type            : 'Common.ValueListParameterDisplayOnly',
                 ValueListProperty: 'DocumentKindCode',

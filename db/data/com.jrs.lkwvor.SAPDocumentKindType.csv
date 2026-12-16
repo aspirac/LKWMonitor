@@ -4,3 +4,5 @@ INDELIVERY;Inbound Delivery;Lieferung eingehende
 SALESORDER;Sales Order;Kundenauftrag
 FREIGHTORD;Freight Order;Frachtauftrag
 FREIGHTBK;Freight Booking;Seefrachtbuchung
+ZFBS;Freight Booking Sea;Seefrachtbuchung
+ZFBL;Freight Booking Air;Luftfrachtbuchung

@@ -149,9 +149,11 @@ module.exports = async (srv) => {
         //  console.log("=====>>>>result >>>" + result);
 
         //     return await salesOrderService.run(SELECT.from('API_SALES_ORDER_SRV.A_SalesOrder').limit(10));
- const cpi = await cds.connect.to('CpiService')
+ console.log("=====>>>>Call Xface>>>");
+        const cpi = await cds.connect.to('CpiService')
 
         const endpoint = 'lkw-monitor/sw';
+          
    //       const response = await cpi.send({
      //   method: 'GET',
      //   path: '/http/lkw-monitor/sw',
