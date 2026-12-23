@@ -54,11 +54,11 @@ annotate service.Process with @(
             Action: 'DDRMService.callInterfaceScale',
             Label : '{@i18n>callinterfaceWAAG2}',
         },
-        {
-            $Type : 'UI.DataFieldForAction',
-            Action: 'DDRMService.callInterfaceFSE',
-            Label : '{@i18n>callinterfaceFSE}',
-        },
+     //   {
+     //       $Type : 'UI.DataFieldForAction',
+     //       Action: 'DDRMService.callInterfaceFSE',
+     //       Label : '{@i18n>callinterfaceFSE}',
+     //   },
         {
             $Type : 'UI.DataFieldForAction',
             Action: 'DDRMService.updateSAPDocuments',
@@ -74,11 +74,11 @@ annotate service.Process with @(
             Action: 'DDRMService.callInterfaceScale',
             Label : '{@i18n>callinterfaceWAAGE}',
         },
-        {
-            $Type : 'UI.DataFieldForAction',
-            Action: 'DDRMService.callInterfaceFSE',
-            Label : '{@i18n>callinterfaceFSE}',
-        },
+     //   {
+     //       $Type : 'UI.DataFieldForAction',
+     //       Action: 'DDRMService.callInterfaceFSE',
+     //       Label : '{@i18n>callInterfaceFSE}',
+     //   },
         {
             $Type : 'UI.DataFieldForAction',
             Action: 'DDRMService.callSetStatus20',
@@ -520,20 +520,22 @@ annotate service.Process with @(
             ID    : 'WaageInfo',
             Label : '{@i18n>waageFacet}',
             Target: '@UI.FieldGroup#WaageGroup',
+
         },
-        {
-            $Type        : 'UI.ReferenceFacet',
-            ID           : 'WaageInfo2',
-            Label        : '{@i18n>waageFacet2}',
-            Target       : '@UI.FieldGroup#WaageGroup2',
-            ![@UI.Hidden]: true
-        },
+    //  {
+//$Type        : 'UI.ReferenceFacet',
+//ID           : 'WaageInfo2',
+   //         Label        : '{@i18n>waageFacet2}',
+//Target       : '@UI.FieldGroup#WaageGroup2',
+          
+
+     //   },
         {
             $Type        : 'UI.ReferenceFacet',
             ID           : 'FSEInfo',
             Label        : '{@i18n>fseFacet}',
             Target       : '@UI.FieldGroup#FSEGroup',
-            ![@UI.Hidden]: {$edmJson: {$If: [
+           Cx: {$edmJson: {$If: [
                 {$Or: [
                     {$Eq: [
                         {$Path: 'processTypeID_ID'},

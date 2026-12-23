@@ -115,6 +115,8 @@ Perform the following:
 -	npm install --package-lock-only (For good measure)
 -	cds up
 - cf push ddrm-srv
+Note: after deployment, run
+npm install @sap-cloud-sdk/connectivity (Deployment cancels this packet and the app cannot be run in hybrid mode@sap-cloud-sdk/connectivity)
 
 
 
@@ -143,7 +145,7 @@ In manifest.json:
 In order to push the developments to Gitlab do:
 
 **-	git init
--	git add .
+-	git add . 
   git commit -m "Push LKWMonitor project to GitLab"
 -	 
 -	git remote add origin https://github.com/aspirac/LKWMonitorFinal.git

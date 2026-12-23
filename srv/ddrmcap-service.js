@@ -13,6 +13,7 @@ const { current_transaction_isolation_level } = require('@cap-js/hana/lib/cql-fu
 const { SELECT, INSERT } = require('@sap/cds/lib/ql/cds-ql');
 const { log } = require('console');
 const { cloudSdkExceptionLogger } = require('@sap-cloud-sdk/util');
+const { register } = require('module');
 //import { getOdataUrl } from './handlers/utilities.js';
 var currentProcessID;
 var currentPlantID;
@@ -259,9 +260,14 @@ class DDRMService extends cds.ApplicationService {
 
     this.before('READ', 'Process', async (req) => {
       debugger;
-      console.log("=====>>>>BEFORE READ PROCESS>>>");
+
+      //   const sapClient =
+      //     req.headers['sap-client'] ||
+      //     req._.req?.query?.['sap-client'];
+
       const { Process } = cds.entities;
       var results = [];
+      console.log("=====>>>>BEFORE READ PROCESS>>>");
       results = await this._performUpdateSAPDocuments(req);
       // Initialize drafts
 
@@ -398,6 +404,7 @@ class DDRMService extends cds.ApplicationService {
 
 
 
+
     this.before('CREATE', 'Process', async (req) => {
       debugger;
 
@@ -473,7 +480,24 @@ class DDRMService extends cds.ApplicationService {
 
 
     })
+    this.after('CREATE', 'ProcessSAPDocumentOut', async (req) => {
+      debugger;
+      var results = [];
+      var res;
 
+
+
+      const { ProcessSAPDocumentOut } = cds.entities;
+      console.log("=====>>>>AFTER CREATE PROCESS SAP DOCUMENT OUT " + req.data.sapDocumentOutID);
+
+      //  const { maxID } = await SELECT.one`max(sapDocumentOutID) as maxID`.from(ProcessSAPDocumentOut)
+
+      console.log("=====>>>>AFTER QUERY PROCESS SAP DOCUMENT OUT>>>");
+      req.data.sapDocumentOutID = maxID + 1;
+
+
+
+    })
     this.before('CREATE', 'ProcessSAPDocumentOut.drafts', async (req) => {
       debugger;
       var results = [];
@@ -705,6 +729,8 @@ class DDRMService extends cds.ApplicationService {
         var salesOrder;
         var outboundDelivery;
         var TopSalesOrder;
+        var BPNumber;
+        var Plant;
 
         console.log('>>>>>>> performUpsertSAPFreightOrders');
         for (const item of oData) {
@@ -725,10 +751,7 @@ class DDRMService extends cds.ApplicationService {
           //   console.log(SAPOutboundToSalesOrders);
           for (const fo of FreightOrders) {
 
-            //    console.log('Outbound Delivery : ' + fo.TranspOrdDocReferenceID + ' ' +
-            //      fo.TransportationOrderUUID + ' Freight Order Number ' + item.FreightOrder
-            //      + ' ' + FreightOrders.length);
-
+            BPNumber = item.TranspOrdConsignee;
             parent = fo.TranspOrdDocReferenceID;
             if (parent == null)
               ID = item.FreightOrder;
@@ -738,9 +761,15 @@ class DDRMService extends cds.ApplicationService {
             // we have the outbound delivery . Get the corresponding Sales Order
             salesOrder = SAPOutboundToSalesOrders.filter(item => item.DocNumber.split(',').indexOf(fo.TranspOrdDocReferenceID) !== -1)
 
-            console.log(' Found ' + fo.TranspOrdDocReferenceID + ' SALES ORDER ' + salesOrder + ' .' + salesOrder.length + '  ' + item.FreightOrder);
+            //    console.log(' Found ' + fo.TranspOrdDocReferenceID + ' SALES ORDER ' + salesOrder + ' .' + salesOrder.length + '  ' + item.FreightOrder);
             if (salesOrder.length > 0) {
               TopSalesOrder = salesOrder[0].parentNodeID;
+              if (addresse == "Sammelladung") {
+                addresse = salesOrder[0].Address;
+                BPName = salesOrder[0].CustomerName;
+                BPNumber = salesOrder[0].CustomerNumber;
+                Plant = salesOrder[0].Plant;
+              }
 
             }
             if (TopSalesOrder != parent) {
@@ -751,7 +780,7 @@ class DDRMService extends cds.ApplicationService {
                 DocumentKindCode: 'FREIGHTORD',
                 DocumentKindDescription: q1[0].description,
                 DocumentKindDescriptionDE: q1[0].descriptionDE,
-                CustomerNumber: item.TranspOrdConsignee,
+                CustomerNumber: BPNumber,
                 Address: addresse,
                 CustomerName: BPName,
                 hierarchyLevel: 2,
@@ -759,9 +788,10 @@ class DDRMService extends cds.ApplicationService {
                 //   parent_DocNumberID:parent,
                 drillState: "leaf",
                 Sequence: "C",
-                TopSalesOrder: TopSalesOrder
+                TopSalesOrder: TopSalesOrder,
+                Plant: Plant
               };
-              console.log('INSERT FREIGHTORDER');
+              //       console.log('INSERT FREIGHTORDER');
               newSAPDocumentEntries.push(newSAPDocument);
             }
           };
@@ -782,7 +812,7 @@ class DDRMService extends cds.ApplicationService {
       }
     }
 
-    this._performUpsertSAPFreightBookings = async function (req, oData, addresses, SAPDocuments, SAPFreightBookingDocRef, SAPOutboundToSalesOrders) {
+    this._performUpsertSAPFreightBookings = async function (req, oData, addresses, SAPDocuments, SAPFreightBookingDocRef, SAPOutboundToSalesOrders, SAPOutboundDeliveries) {
       try {
 
         const { SAPDocument } = cds.entities;
@@ -803,6 +833,9 @@ class DDRMService extends cds.ApplicationService {
         var outboundDelivery;
         var TopSalesOrder;
         var salesOrders = [];
+        var BPNumber;
+        var Plant;
+        var OutboundDeliveries = [];
 
         for (const item of oData) {
           //    console.log(item.FreightOrder);
@@ -815,51 +848,81 @@ class DDRMService extends cds.ApplicationService {
             addresse = "Sammelladung";
           ID = item.TransportationOrder;
 
-          // retrieve the linked outbound deliverz
+          // retrieve the linked outbound delivery
           const TransportationOrderUUID = item.TransportationOrderUUID;
           const FreightBookings = SAPFreightBookingDocRef.filter(item => item.TransportationOrderUUID.split(',').indexOf(TransportationOrderUUID) !== -1)
           for (const fo of FreightBookings) {
-            parent = fo.TranspOrdDocReferenceID;
+            parent = fo.TranspOrdDocReferenceID; // we have found the parent
             if (parent == null)
               ID = item.TransportationOrder;
             else
               ID = item.TransportationOrder + '/' + parent;
             salesOrder = SAPOutboundToSalesOrders.filter(item => item.DocNumber.split(',').indexOf(fo.TranspOrdDocReferenceID) !== -1)
 
-            console.log(' Found ' + fo.TranspOrdDocReferenceID + ' ' + salesOrder);
+            BPNumber = item.Carrier;
             if (salesOrder.length > 0) {
-              for (const so of salesOrder) {
-                TopSalesOrder = salesOrder[0].parentNodeID;
-                console.log(' After Found ' + so.DocNumber + ' ' + so.DocNumberID + ' Skey ' + so.TopSalesOrder);
+
+              TopSalesOrder = salesOrder[0].parentNodeID;
+
+              // 1. Check if 
+              // now adjust the address
+              if (addresse == "Sammelladung") {
+                addresse = salesOrder[0].Address;
+                BPName = salesOrder[0].CustomerName;
+                BPNumber = salesOrder[0].CustomerNumber;
+                Plant = salesOrder[0].Plant;
               }
+
             }
             if (TopSalesOrder != parent) {
-             
+
               if (item.TransportationOrderType == 'ZFBS')
                 q1 = See;
               else
                 q1 = Luft;
 
-                  newSAPDocument = {
-              DocNumberID: ID,
-              DocNumber: item.TransportationOrder,
-              DocType: item.TransportationOrderType,
-              //     DocTypeDesc: item.FreightOrderDescription,
-              DocumentKindCode: 'FREIGHTBK',
-              DocumentKindDescription: q1[0].description,
-              DocumentKindDescriptionDE: q1[0].descriptionDE,
-              CustomerNumber: item.Carrier,
-              Address: addresse,
-              CustomerName: BPName,
-              hierarchyLevel: 2,
-              parentNodeID: parent,
-              drillState: "expanded",
-              Sequence: "D",
-              TopSalesOrder: TopSalesOrder
+              newSAPDocument = {
+                DocNumberID: ID,
+                DocNumber: item.TransportationOrder,
+                DocType: item.TransportationOrderType,
+                //     DocTypeDesc: item.FreightOrderDescription,
+                DocumentKindCode: 'FREIGHTBK',
+                DocumentKindDescription: q1[0].description,
+                DocumentKindDescriptionDE: q1[0].descriptionDE,
+                CustomerNumber: BPNumber,
+                Address: addresse,
+                CustomerName: BPName,
+                hierarchyLevel: 2,
+                parentNodeID: parent,
+                drillState: "expanded",
+                Sequence: "D",
+                TopSalesOrder: TopSalesOrder,
+                Plant: Plant
 
-            };
-              
+              };
+
               newSAPDocumentEntries.push(newSAPDocument);
+              // now adjust the outbound deliveries
+              // find the outbound delivery document
+
+              //   console.log('Transportation Order Found !' + item.TransportationOrder + ' ' + item.TransportationOrderUUID + ' Parent is  ' + parent);
+              OutboundDeliveries = SAPOutboundToSalesOrders.filter(item => item.DocNumber.split(',').indexOf(parent) !== -1);
+              // update the deliveries
+              if (OutboundDeliveries.length > 0) {
+                newSAPDocument = {
+                  DocNumberID: OutboundDeliveries[0].DocNumberID,
+                  DocNumber: OutboundDeliveries[0].DocNumber,
+                  parentNodeID: item.TransportationOrder
+
+                };
+                newSAPDocumentEntries.push(newSAPDocument);
+              }
+
+              //    
+
+
+
+
             }
           }
         };
@@ -1455,7 +1518,7 @@ class DDRMService extends cds.ApplicationService {
         SAPFreightBookingDocRef = await this._getSAPFreightBookingDocRef(req);
         SAPFreightBookings = await this._getSAPFreightBooking(req);
 
-        res = await this._performUpsertSAPFreightBookings(req, SAPFreightBookings, addresses, SAPDocuments, SAPFreightBookingDocRef, SAPOutboundToSalesOrders);
+        res = await this._performUpsertSAPFreightBookings(req, SAPFreightBookings, addresses, SAPDocuments, SAPFreightBookingDocRef, SAPOutboundToSalesOrders, SAPOutboundDeliveries);
 
 
 
@@ -1536,15 +1599,47 @@ class DDRMService extends cds.ApplicationService {
 
       //   const locale = req.locale.substring(0, req.locale.indexOf("_"));
       const locale = req.locale;
-      console.log("=====>>>>locale " + req.locale);
+
       const loc = ('./i18n/' + 'i18n_' + locale);
+
       const bundle = new TextBundle(loc, locale);
       return bundle.getText(oMessageKey);
+    }
+
+    this._getOutgoingDeliveries = async function (req, ProcessId) {
+      const { Process, ProcessSAPDocumentOut, ProcessSAPDocumentIn, SAPDocument } = cds.entities;
+      const { SELECT } = cds.ql;
+      var q1;
+      var q2;
+      var results = [];
+
+
+      // console.log(' ID : ' + ProcessId);
+      // select the relevant outgoing documents 
+      q1 = await SELECT.from(ProcessSAPDocumentOut).where`Process_ID=${ProcessId}`;
+      for (const so of q1) {
+        //     console.log(so.to_SapDocument_DocNumberID);
+        q2 = await SELECT.from(SAPDocument).where`DocNumberID=${so.to_SapDocument_DocNumberID}`;
+        if (q2.length > 0) {
+
+          //    console.log(' DOC KIND' + q2[0].DocumentKindCode);
+
+          if (q2[0].DocumentKindCode == 'OUDELIVERY') {
+            results.push(q2[0]);
+            //         console.log('Pushed ' + q2[0].DocumentKindCode + ' ' + results.length);
+          }
+        }
+
+
+      }
+
+      return results;
     }
 
     this._updateProcessDataScale = async function (req) {
       try {
         var ProcessId = req.params[0].ID;
+
         var messageString;
         var q1;
         var lv_url_scale;
@@ -1552,34 +1647,111 @@ class DDRMService extends cds.ApplicationService {
 
 
         q1 = await SELECT.from(Process).where`ID=${ProcessId}`
+
+        var ProcessPlant = q1[0].processPlantID_ID;
+        const l = q1.length;
+        console.log(' L = ' + ProcessPlant)
         let lv_weigh1 = q1[0].WaageNummer;
         let lv_weigh2 = q1[0].WaageNummer2;
 
         const lv_status = await this._getProcessStatus(q1, req);
         const lv_type = await this._getProcessType(q1, req);
 
-        if (!lv_status.startsWith("20")) {
-          messageString = this._getMessage(req, 'STATUS_MUST_BE_20');
+        if (!lv_status.startsWith("20") &&
+          !lv_status.startsWith("30") &&
+          !lv_status.startsWith("40")) {
+          messageString = this._getMessage(req, 'INTERFACE_WRONG_STATUS');
           req.error(400, messageString);
           return null;
         }
+
+        const lv_ProcessID = q1[0].processID;
+        const lv_processTypeID = await this._getProcessType(q1, req);
 
         const lv_LicencePlate = q1[0].LKW_Kennzeichen;
         const lv_DriverName = q1[0].Fahrername;
 
         const lv_Frachtfuehrername = q1[0].Frachtfuehrername;
-        const lv_Containernummer_1  = q1[0].Containernummer_1 ;
+        const lv_Containernummer_1 = q1[0].Containernummer_1;
+        const lv_Containernummer_2 = q1[0].Siegelnummer;
 
+
+
+
+        const lv_WaageNummer = q1[0].WaageNummer;
+        const lv_WaageNummer2 = q1[0].WaageNummer2;
+        const lv_WaageScheinNr = q1[0].WaageScheinNr;
+        const lv_WaageScheinDate = q1[0].WaageScheinDate;
+        const lv_WaageScheinDate2 = q1[0].WaageScheinDate2;
+        const lv_WaageScheinNetto = q1[0].WaageScheinNetto;
+        const lv_WaageScheinNetto2 = q1[0].WaageScheinNetto2;
+
+        //   console.log(deliveries);
 
         if (!lv_LicencePlate || !lv_DriverName) {
-          //   messageString = this._getMessage(req, 'INTERFACE_NO_PARAMETERS');
-          //   req.error(400, messageString);
-          //   return null;
+          messageString = this._getMessage(req, 'INTERFACE_NO_PARAMETERS');
+          req.error(400, messageString);
+          return null;
+        }
+        // get outgoing deliveries
+        var deliveries = [];
+        deliveries = await this._getOutgoingDeliveries(req, ProcessId);
+
+        if (deliveries.length == 0) {
+          messageString = this._getMessage(req, 'INTERFACE_NO_DELIVERIES');
+          req.error(400, messageString);
+          return null;
+        }
+        /*
+        if (!lv_WaageScheinNr) {
+          messageString = this._getMessage(req, 'INTERFACE_NO_WEIGHTSLIP');
+
+          req.error(400, messageString);
+          return null;
+        }
+        if (!lv_WaageScheinDate || !lv_WaageScheinDate2) {
+          messageString = this._getMessage(req, 'INTERFACE_NO_DATES');
+          req.error(400, messageString);
+          return null;
+        }
+        if (!lv_WaageNummer || !lv_WaageNummer2) {
+          messageString = this._getMessage(req, 'INTERFACE_NO_WEIGHTNUMBER');
+          req.error(400, messageString);
+          return null;
+        }
+        if (!lv_WaageScheinNetto || !lv_WaageScheinNetto2) {
+          messageString = this._getMessage(req, 'INTERFACE_NO_WEIGHT');
+          req.error(400, messageString);
+          return null;
+        }
+          */
+
+        for (const res of deliveries) {
+          //    console.log(res.DocNumber);
+          messageString = this._getMessage(req, 'INTERFACE_CALLING_WAAGE') + res.DocNumber;
+          req.notify(messageString);
+
+          let result_scale = await this._callAPI(lv_ProcessID,
+            ProcessPlant,
+            res.DocNumber,
+            lv_LicencePlate,
+            lv_DriverName,
+            lv_Frachtfuehrername,
+
+            lv_Containernummer_1,
+            lv_Containernummer_2,
+            //    lv_Siegelnummer,
+            lv_WaageScheinNetto,
+            lv_WaageScheinNetto2,
+            lv_processTypeID,
+            lv_status,
+            req);
+          messageString = this._getMessage(req, 'INTERFACE_CALLING_WAAGE_OK') + res.DocNumber + ' ' + result_scale;
+          req.notify(messageString);
+
         }
 
-        lv_url_scale = this._getOdataUrl("WaageInfo");
-        console.log("CALLING API");
-        let result_scale = await this._callAPI(lv_url_scale, lv_LicencePlate, lv_DriverName, req);
+        return;
         console.log("=====>>>>WEIGH1 : >>> " + lv_weigh1 + " WEIGH2 : >>> " + lv_weigh2);
         if (lv_weigh1 && lv_weigh2) {
           messageString = this._getMessage(req, 'WEIGHING_IS_COMPLETED');
@@ -1668,6 +1840,7 @@ class DDRMService extends cds.ApplicationService {
 
       }
     }
+
 
 
 
@@ -1953,30 +2126,67 @@ class DDRMService extends cds.ApplicationService {
     }
 
 
-
-    this._callAPI = async function (oURL, oLicencePlate, oDriverName, req) {
+    this._callAPI = async function (
+      oProcessId,
+      oProcessPlant,
+      oDocumentNumber,
+      oLicencePlate,
+      oDriverName,
+      oFrachtfuehrername,
+      oContainernummer_1,
+      oContainernummer_2,
+      //      oSiegelnummer,
+      oWaageScheinNetto,
+      oWaageScheinNetto2,
+      oProcessTypeID,
+      oStatus,
+      req) {
       try {
 
 
-        const apiKey = 'DEMO_KEY';
-        const startDate = '2025-06-01';
-        const endDate = '2025-06-08';
-        debugger;
+        console.log('CALLED API ' + oStatus + ' ' + oDocumentNumber + oWaageScheinNetto + ' ' + oWaageScheinNetto2);
+        var lv_status;
+        var endpoint;
+        var lv_WaageScheinNetto;
+        var lv_WaageScheinNetto2;
+
+        if (lv_WaageScheinNetto == null)
+          lv_WaageScheinNetto = 0;
+        if (lv_WaageScheinNetto2 == null)
+          lv_WaageScheinNetto2 = 0;
+
+        if (oStatus.startsWith('20'))
+          endpoint = '/http/lkw-monitor/sw';
+        if (oStatus.startsWith('30'))
+          endpoint = '/http/lkw-monitor/ew';
+        if (oStatus.startsWith('40'))
+          endpoint = '/http/lkw-monitor/sz';
+
+
+
+        // now connect
+        // find the difference between the weights
+        var lv_weight = Math.abs(oWaageScheinNetto2 - oWaageScheinNetto);
+
+        var lv_weight_text = lv_weight.toString();
+
+        //    console.log(' ENDPOINT '+ endpoint + ' '+ lv_weight);
+
 
         // connect to the rest data service
-        const externalApi = await cds.connect.to('CpiService')
-        const endpoint = '/http/lkw-monitor/sw';
+
+
         const builder = new XMLBuilder({ ignoreAttributes: false });
-        var ctournr = ' TOUR-2026-001';
-        var cclient = '1000';
-        var cladingid = 'SEND-123456';
+        var ctournr = oDocumentNumber;
+        var cclient = oProcessPlant;
+        var cladingid = oProcessId;
         var cnumberplate = oLicencePlate;
         var ccardriver = oDriverName;
-        var ccarname = 'Beispiel Logistik GmbH';
-        var cshipcont1 = '';
-        var cshipcont2 = 'CONT-002';
-        var cnetwg = '24500';
-        var ctype = '24500';
+        var ccarname = oFrachtfuehrername;
+        var cshipcont1 = oContainernummer_1;
+        var cshipcont2 = oContainernummer_2;
+        var cnetwg = lv_weight;
+        var ctype = oProcessTypeID;
         const xmlPayload = builder.build({
           TransportShipment: {
             cclient: cclient,
@@ -1991,6 +2201,9 @@ class DDRMService extends cds.ApplicationService {
             ctype: ctype
           }
         });
+        console.log('PAYLOAD ' + xmlPayload);
+
+        const externalApi = await cds.connect.to('CpiService')
         // 2. Send POST request with XML headers
         const response = await externalApi.send({
           method: 'POST',
@@ -2002,12 +2215,8 @@ class DDRMService extends cds.ApplicationService {
           }
         });
         console.log('WAAGE API response ' + response);
-        //      const waageURL = 'https:gration-dev-1lmrur7w.it-cpi033-rt.cfapps.eu10-005.hana.ondemand.com/http/lkw-monitor/sw';
-        //      console.log("CALLING " + waageURL)
-        //     const response = await axios.get(waageURL);
-        //     const results = [];
 
-        // Extract and format NEO data from response
+
 
 
         return response;
@@ -2028,7 +2237,7 @@ class DDRMService extends cds.ApplicationService {
       try {
 //        const apiURL = oURL + '(LKW_Kennzeichen = \'' + oLicencePlate + '\', Fahrername = \'' + oDriverName + '\' )';
         //       console.log("=====>>>>API URL>>>" + apiURL);
-
+ 
   const apiKey = 'DEMO_KEY'; 
                     const startDate = '2025-06-01';
                     const endDate = '2025-06-08';
@@ -2048,12 +2257,12 @@ class DDRMService extends cds.ApplicationService {
                     const results = [];
         
  return;
-
-
+ 
+ 
         // temp
         const jsonReturn = {
           "WaageScheinNr": Math.floor(Math.random() * 1000000),
-
+ 
           "WaageScheinDate": new Date(),
           //      "WaageScheinTime": new Date().toLocaleTimeString(),
           "WaageScheinBruto": Math.floor(Math.random() * 10000),
@@ -2066,13 +2275,13 @@ class DDRMService extends cds.ApplicationService {
         };
         //    console.log("=====>>>>Date Call API >>>" + jsonReturn.WaageScheinDate);
         //  console.log("=====>>>>Time CALL API >>>" + jsonReturn.WaageScheinTime);
-
-
+ 
+ 
         //    console.log("=====>>>>FSA Menge >>>" + jsonReturn.FSEAlternativeMenge);
         return jsonReturn;
     //    const apiResponse = await axios.get(apiURL);
         return apiResponse;
-
+ 
         WaageScheinNr: Decimal;
         WaageScheinDate: DateTime;
         //     WaageScheinTime: Time;
@@ -2082,12 +2291,12 @@ class DDRMService extends cds.ApplicationService {
         FSEAlternativeMenge: Decimal;
         FSETrockenGehalt: Decimal;
         FSEAGewicht: Decimal;
-
+ 
       } catch (error) {
         // Handle errors during API call
         console.log("=====>>>>API Error >>>" + error.message);
         const jsonReturn = {
-
+ 
           WaageScheinNr: 1234567,
           WaageScheinBruto: 10000,
           WaageScheinNetto: 8000,
